@@ -85,29 +85,6 @@ html {
   animation: floatSlow 6s ease-in-out infinite;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .preserve-3d,
-  .layer-z-20,
-  .layer-z-40,
-  .layer-z-60,
-  .float-3d-slow,
-  .animate-enter-3d,
-  .animate-enter-3d-delay {
-    transform: none !important;
-    animation: none !important;
-  }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
 .apple-glass {
   background: rgba(255, 255, 255, 0.78);
   backdrop-filter: saturate(180%) blur(20px);

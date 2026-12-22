@@ -96,9 +96,6 @@ export function StorytellingJourney({ onExploreDistrict }: StorytellingJourneyPr
   const stageRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (mq.matches) return;
-
     let rafId = 0;
     const update = () => {
       const el = sectionRef.current;

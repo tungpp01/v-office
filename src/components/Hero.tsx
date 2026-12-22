@@ -26,12 +26,6 @@ export function Hero({ onQuickSearch, onOpenBooking }: HeroProps) {
   const stageRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (mq.matches) {
-      setScrollProgress(1);
-      return;
-    }
-
     let rafId = 0;
     const update = () => {
       const progress = Math.min(1, Math.max(0, window.scrollY / 620));

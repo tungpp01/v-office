@@ -15,12 +15,6 @@ export function ScrollReveal3D({ children, className = "" }: ScrollReveal3DProps
   const [progress, setProgress] = useState(0.35);
 
   useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (mq.matches) {
-      setProgress(1);
-      return;
-    }
-
     let rafId = 0;
 
     const update = () => {
