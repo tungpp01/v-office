@@ -1,4 +1,5 @@
 import { Compass, FileCheck2, KeyRound, Quote } from "lucide-react";
+import { ScrollReveal3D } from "./ScrollReveal3D";
 
 interface ProcessAndTestimonialsProps {
   onOpenBooking: () => void;
@@ -44,6 +45,7 @@ export function ProcessAndTestimonials({ onOpenBooking }: ProcessAndTestimonials
   return (
     <section id="quy-trinh" className="bg-black py-20 text-[#F5F5F7] sm:py-28">
       <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
+        <ScrollReveal3D>
         <div className="max-w-[660px]">
           <p className="text-[13px] font-semibold tracking-wider text-[#2997FF] uppercase">
             Quy trình tinh gọn
@@ -114,6 +116,7 @@ export function ProcessAndTestimonials({ onOpenBooking }: ProcessAndTestimonials
             Nhận tư vấn miễn phí
           </button>
         </div>
+        </ScrollReveal3D>
       </div>
     </section>
   );

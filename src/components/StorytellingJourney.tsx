@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Building2, Compass, KeyRound, MapPin, Sparkles } from "lucide-react";
 import type { District } from "../types/office";
 import { computeTiltState, NEUTRAL_TILT, type TiltState } from "../lib/tilt3d";
+import { ScrollReveal3D } from "./ScrollReveal3D";
 
 interface StoryChapter {
   id: string;
@@ -89,8 +90,35 @@ export function StorytellingJourney({ onExploreDistrict }: StorytellingJourneyPr
   const [activeIndex, setActiveIndex] = useState(0);
   const [pointerTilt, setPointerTilt] = useState<TiltState>(NEUTRAL_TILT);
   const [hovered, setHovered] = useState(false);
+  const [sectionScroll, setSectionScroll] = useState(0);
+  const sectionRef = useRef<HTMLElement>(null);
   const chapterRefs = useRef<(HTMLDivElement | null)[]>([]);
   const stageRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (mq.matches) return;
+
+    let rafId = 0;
+    const update = () => {
+      const el = sectionRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const total = Math.max(1, rect.height - window.innerHeight);
+      const raw = Math.min(1, Math.max(0, -rect.top / total));
+      setSectionScroll(raw);
+    };
+    const onScroll = () => {
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
 
   useEffect(() => {
     const elements = chapterRefs.current.filter((el): el is HTMLDivElement => el !== null);
@@ -129,27 +157,32 @@ export function StorytellingJourney({ onExploreDistrict }: StorytellingJourneyPr
     );
   };
 
-  const rotateX = hovered ? pointerTilt.rotateX : current.baseRotateX;
-  const rotateY = hovered ? pointerTilt.rotateY : current.baseRotateY;
+  // Continuous 3D sweep as the user scrolls through chapters 01 -> 03
+  const scrollSweepY = Number((Math.sin(sectionScroll * Math.PI * 2) * 10).toFixed(2));
+  const scrollSweepX = Number((6 - sectionScroll * 8).toFixed(2));
+  const rotateX = hovered ? pointerTilt.rotateX : Number(((current.baseRotateX + scrollSweepX) / 2).toFixed(2));
+  const rotateY = hovered ? pointerTilt.rotateY : Number((current.baseRotateY + scrollSweepY * 0.5).toFixed(2));
 
   return (
     <section
+      ref={sectionRef}
       id="cau-chuyen"
       className="relative bg-[#0B0B0D] py-24 text-[#F5F5F7] sm:py-32"
       aria-label="Câu chuyện chọn không gian văn phòng V-Office"
     >
       <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
-        {/* Section Intro */}
-        <div className="max-w-[720px]">
-          <p className="inline-flex items-center gap-2 text-[13px] font-semibold tracking-wider text-[#2997FF] uppercase">
-            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Câu chuyện V-Office</span>
-          </p>
-          <h2 className="mt-3 text-[34px] leading-[1.08] font-semibold tracking-[-0.028em] text-white sm:text-[52px]">
-            Hành trình kiến tạo
-            <span className="block text-[#86868B]">trụ sở xứng tầm tại Hà Nội.</span>
-          </h2>
-        </div>
+        <ScrollReveal3D>
+          <div className="max-w-[720px]">
+            <p className="inline-flex items-center gap-2 text-[13px] font-semibold tracking-wider text-[#2997FF] uppercase">
+              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Câu chuyện V-Office</span>
+            </p>
+            <h2 className="mt-3 text-[34px] leading-[1.08] font-semibold tracking-[-0.028em] text-white sm:text-[52px]">
+              Hành trình kiến tạo
+              <span className="block text-[#86868B]">trụ sở xứng tầm tại Hà Nội.</span>
+            </h2>
+          </div>
+        </ScrollReveal3D>
 
         {/* Chapter quick selector pills (mobile + desktop) */}
         <div className="mt-8 flex flex-wrap gap-2">

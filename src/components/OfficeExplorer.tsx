@@ -8,6 +8,7 @@ import {
   type OfficeType,
 } from "../types/office";
 import type { OfficeFilterCriteria } from "../lib/officeUtils";
+import { ScrollReveal3D } from "./ScrollReveal3D";
 
 interface OfficeExplorerProps {
   offices: OfficeListing[];
@@ -35,6 +36,7 @@ export function OfficeExplorer({
   return (
     <section id="khong-gian" className="bg-white py-20 sm:py-28">
       <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
+        <ScrollReveal3D>
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <p className="text-[13px] font-semibold tracking-wider text-[#0071E3] uppercase">
@@ -264,6 +266,7 @@ export function OfficeExplorer({
             ))}
           </div>
         )}
+        </ScrollReveal3D>
       </div>
     </section>
   );

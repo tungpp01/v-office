@@ -1,6 +1,7 @@
 import { ArrowUpRight, Building2, Clock, MapPinned, ShieldCheck } from "lucide-react";
 import { DISTRICTS, type District } from "../types/office";
 import { Tilt3DCard } from "./Tilt3DCard";
+import { ScrollReveal3D } from "./ScrollReveal3D";
 
 interface BentoShowcaseProps {
   onSelectDistrict: (district: District) => void;
@@ -10,18 +11,19 @@ export function BentoShowcase({ onSelectDistrict }: BentoShowcaseProps) {
   return (
     <section id="loi-the" className="bg-[#F5F5F7] py-20 sm:py-28">
       <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
-        <div className="max-w-[680px]">
-          <p className="text-[13px] font-semibold tracking-wider text-[#0071E3] uppercase">
-            Lợi thế V-Office
-          </p>
-          <h2 className="mt-3 text-[32px] leading-[1.1] font-semibold tracking-[-0.025em] text-[#1D1D1F] sm:text-[48px]">
-            Thiết kế cho tốc độ.
-            <span className="block text-[#6E6E73]">Minh bạch từng mét vuông.</span>
-          </h2>
-        </div>
+        <ScrollReveal3D>
+          <div className="max-w-[680px]">
+            <p className="text-[13px] font-semibold tracking-wider text-[#0071E3] uppercase">
+              Lợi thế V-Office
+            </p>
+            <h2 className="mt-3 text-[32px] leading-[1.1] font-semibold tracking-[-0.025em] text-[#1D1D1F] sm:text-[48px]">
+              Thiết kế cho tốc độ.
+              <span className="block text-[#6E6E73]">Minh bạch từng mét vuông.</span>
+            </h2>
+          </div>
 
-        {/* Apple-style 3D Bento Grid */}
-        <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-6">
+          {/* Apple-style 3D Bento Grid */}
+          <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-6">
           {/* Card 1: 50+ Buildings (Dark contrast card, span 4) */}
           <Tilt3DCard
             className="md:col-span-4"
@@ -126,6 +128,7 @@ export function BentoShowcase({ onSelectDistrict }: BentoShowcaseProps) {
             </div>
           </Tilt3DCard>
         </div>
+        </ScrollReveal3D>
       </div>
     </section>
   );

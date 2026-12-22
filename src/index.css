@@ -22,7 +22,7 @@ html {
 }
 
 .perspective-hero {
-  perspective: 1600px;
+  perspective: 1400px;
 }
 
 .preserve-3d {
@@ -34,20 +34,50 @@ html {
 }
 
 .layer-z-40 {
-  transform: translateZ(42px);
+  transform: translateZ(48px);
 }
 
 .layer-z-60 {
-  transform: translateZ(64px);
+  transform: translateZ(72px);
+}
+
+/* 3D architectural perspective floor grid in Hero */
+.hero-grid-3d {
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 64px 64px;
+  transform: perspective(700px) rotateX(68deg) scale(1.6);
+  transform-origin: center top;
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 20%, black 20%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 20%, black 20%, transparent 80%);
+}
+
+@keyframes enter3D {
+  0% {
+    opacity: 0;
+    transform: perspective(1200px) translate3d(0, 40px, -100px) rotateX(14deg) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1200px) translate3d(0, 0, 0) rotateX(0deg) scale(1);
+  }
+}
+
+.animate-enter-3d {
+  animation: enter3D 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-enter-3d-delay {
+  animation: enter3D 1050ms cubic-bezier(0.16, 1, 0.3, 1) 140ms both;
 }
 
 @keyframes floatSlow {
   0%,
   100% {
-    transform: translate3d(0, 0, 48px);
+    transform: translate3d(0, 0, 56px);
   }
   50% {
-    transform: translate3d(0, -8px, 48px);
+    transform: translate3d(0, -10px, 56px);
   }
 }
 
@@ -63,7 +93,9 @@ html {
   .layer-z-20,
   .layer-z-40,
   .layer-z-60,
-  .float-3d-slow {
+  .float-3d-slow,
+  .animate-enter-3d,
+  .animate-enter-3d-delay {
     transform: none !important;
     animation: none !important;
   }
