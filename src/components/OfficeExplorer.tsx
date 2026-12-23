@@ -8,6 +8,7 @@ import {
   type OfficeType,
 } from "../types/office";
 import type { OfficeFilterCriteria } from "../lib/officeUtils";
+import { getBuildingPath } from "../lib/seoRoutes";
 import { ScrollReveal3D } from "./ScrollReveal3D";
 
 interface OfficeExplorerProps {
@@ -17,6 +18,7 @@ interface OfficeExplorerProps {
   onResetFilters: () => void;
   onSelectOffice: (office: OfficeListing) => void;
   onBookOffice: (office: OfficeListing) => void;
+  onNavigate?: (path: string) => void;
 }
 
 export function OfficeExplorer({
@@ -26,6 +28,7 @@ export function OfficeExplorer({
   onResetFilters,
   onSelectOffice,
   onBookOffice,
+  onNavigate,
 }: OfficeExplorerProps) {
   const hasActiveFilter =
     criteria.query.trim() !== "" ||
@@ -213,7 +216,18 @@ export function OfficeExplorer({
                   </div>
 
                   <h3 className="mt-2.5 text-[19px] leading-snug font-semibold tracking-[-0.015em] text-[#1D1D1F]">
-                    {office.name}
+                    <a
+                      href={getBuildingPath(office.id)}
+                      onClick={(e) => {
+                        if (onNavigate) {
+                          e.preventDefault();
+                          onNavigate(getBuildingPath(office.id));
+                        }
+                      }}
+                      className="transition-colors hover:text-[#9E5B30]"
+                    >
+                      {office.name}
+                    </a>
                   </h3>
                   <p className="mt-1 text-[13px] text-[#6E6E73] line-clamp-1">{office.address}</p>
 

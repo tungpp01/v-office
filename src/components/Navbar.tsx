@@ -4,23 +4,46 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 interface NavbarProps {
   onOpenBooking: () => void;
   bookingCount: number;
+  onNavigateHome: () => void;
+  isSubPage?: boolean;
 }
 
 const NAV_LINKS = [
   { href: "#loi-the", label: "Lợi thế" },
   { href: "#khong-gian", label: "Không gian" },
+  { href: "#cam-nang", label: "Cẩm nang" },
   { href: "#quy-trinh", label: "Quy trình" },
   { href: "#lien-he", label: "Liên hệ" },
 ];
 
-export function Navbar({ onOpenBooking, bookingCount }: NavbarProps) {
+export function Navbar({
+  onOpenBooking,
+  bookingCount,
+  onNavigateHome,
+  isSubPage = false,
+}: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    setMobileOpen(false);
+    if (isSubPage && href.startsWith("#")) {
+      e.preventDefault();
+      onNavigateHome();
+      setTimeout(() => {
+        document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
+      }, 80);
+    }
+  };
 
   return (
     <header className="orbit-glass-nav fixed inset-x-0 top-0 z-40 border-b border-[#F2C9A5]/10">
       <div className="mx-auto flex h-[64px] max-w-[1220px] items-center justify-between px-5 sm:px-8">
         <a
-          href="#"
+          href="/"
+          onClick={(e) => {
+            e.preventDefault();
+            onNavigateHome();
+          }}
           className="flex items-baseline gap-0.5 text-[20px] font-semibold tracking-tight text-[#FAF5F0] transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2C9A5] focus-visible:rounded-md"
         >
           <span>V-Office</span>
@@ -32,6 +55,7 @@ export function Navbar({ onOpenBooking, bookingCount }: NavbarProps) {
             <a
               key={link.href}
               href={link.href}
+              onClick={(e) => handleLinkClick(e, link.href)}
               className="text-[13px] font-normal text-[#FAF5F0]/75 transition-colors hover:text-[#F2C9A5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2C9A5] focus-visible:rounded"
             >
               {link.label}
@@ -73,7 +97,7 @@ export function Navbar({ onOpenBooking, bookingCount }: NavbarProps) {
               <a
                 key={link.href}
                 href={link.href}
-                onClick={() => setMobileOpen(false)}
+                onClick={(e) => handleLinkClick(e, link.href)}
                 className="py-1.5 text-[15px] font-medium text-[#FAF5F0] hover:text-[#F2C9A5]"
               >
                 {link.label}

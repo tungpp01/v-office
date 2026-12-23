@@ -1,6 +1,8 @@
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { HANOI_OFFICES } from "./data/offices";
 import { filterOffices, type OfficeFilterCriteria } from "./lib/officeUtils";
+import { parseRoute } from "./lib/seoRoutes";
+import { applySeoToDocument, buildSeoPayload } from "./lib/seo";
 import type { District, OfficeListing, OfficeType } from "./types/office";
 import { Navbar } from "./components/Navbar";
 import { Hero } from "./components/Hero";
@@ -8,8 +10,12 @@ import { BentoShowcase } from "./components/BentoShowcase";
 import { OfficeExplorer } from "./components/OfficeExplorer";
 import { OfficeDetailModal } from "./components/OfficeDetailModal";
 import { BookingModal, type SavedBooking } from "./components/BookingModal";
+import { FaqAndGuides } from "./components/FaqSection";
 import { ProcessAndTestimonials } from "./components/ProcessAndTestimonials";
 import { Footer } from "./components/Footer";
+import { DistrictSeoPage } from "./components/DistrictSeoPage";
+import { BuildingSeoPage } from "./components/BuildingSeoPage";
+import { ArticleSeoPage } from "./components/ArticleSeoPage";
 
 const INITIAL_FILTERS: OfficeFilterCriteria = {
   query: "",
@@ -31,11 +37,32 @@ function loadSavedBookings(): SavedBooking[] {
 }
 
 export function App() {
+  const [pathname, setPathname] = useState<string>(() => window.location.pathname || "/");
   const [criteria, setCriteria] = useState<OfficeFilterCriteria>(INITIAL_FILTERS);
   const [selectedOffice, setSelectedOffice] = useState<OfficeListing | null>(null);
   const [bookingOpen, setBookingOpen] = useState(false);
   const [bookingOfficeId, setBookingOfficeId] = useState<string | undefined>(undefined);
   const [savedBookings, setSavedBookings] = useState<SavedBooking[]>(loadSavedBookings);
+
+  const route = useMemo(() => parseRoute(pathname), [pathname]);
+
+  const navigate = useCallback((nextPath: string) => {
+    if (nextPath !== window.location.pathname) {
+      window.history.pushState({}, "", nextPath);
+      setPathname(nextPath);
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, []);
+
+  useEffect(() => {
+    const onPopState = () => setPathname(window.location.pathname || "/");
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+
+  useEffect(() => {
+    applySeoToDocument(buildSeoPayload(route));
+  }, [route]);
 
   const filteredOffices = useMemo(
     () => filterOffices(HANOI_OFFICES, criteria),
@@ -43,6 +70,14 @@ export function App() {
   );
 
   const scrollToExplorer = () => {
+    if (pathname !== "/") {
+      window.history.pushState({}, "", "/");
+      setPathname("/");
+      setTimeout(() => {
+        document.getElementById("khong-gian")?.scrollIntoView({ behavior: "smooth" });
+      }, 60);
+      return;
+    }
     document.getElementById("khong-gian")?.scrollIntoView({ behavior: "smooth" });
   };
 
@@ -79,26 +114,58 @@ export function App() {
       <Navbar
         onOpenBooking={() => handleOpenBookingForOffice(undefined)}
         bookingCount={savedBookings.length}
+        onNavigateHome={() => navigate("/")}
+        isSubPage={route.kind !== "home"}
       />
 
       <main>
-        <Hero
-          onQuickSearch={handleQuickSearch}
-          onOpenBooking={() => handleOpenBookingForOffice(undefined)}
-        />
-        <BentoShowcase onSelectDistrict={handleSelectDistrictFromBento} />
-        <OfficeExplorer
-          offices={filteredOffices}
-          criteria={criteria}
-          onChangeCriteria={setCriteria}
-          onResetFilters={() => setCriteria(INITIAL_FILTERS)}
-          onSelectOffice={(office) => setSelectedOffice(office)}
-          onBookOffice={(office) => handleOpenBookingForOffice(office)}
-        />
-        <ProcessAndTestimonials onOpenBooking={() => handleOpenBookingForOffice(undefined)} />
+        {route.kind === "district" && (
+          <DistrictSeoPage
+            district={route.district}
+            onNavigate={navigate}
+            onBookOffice={(office) => handleOpenBookingForOffice(office)}
+          />
+        )}
+
+        {route.kind === "building" && (
+          <BuildingSeoPage
+            office={route.office}
+            onNavigate={navigate}
+            onBookOffice={(office) => handleOpenBookingForOffice(office)}
+          />
+        )}
+
+        {route.kind === "article" && (
+          <ArticleSeoPage
+            article={route.article}
+            onNavigate={navigate}
+            onOpenBooking={() => handleOpenBookingForOffice(undefined)}
+          />
+        )}
+
+        {route.kind === "home" && (
+          <>
+            <Hero
+              onQuickSearch={handleQuickSearch}
+              onOpenBooking={() => handleOpenBookingForOffice(undefined)}
+            />
+            <BentoShowcase onSelectDistrict={handleSelectDistrictFromBento} />
+            <OfficeExplorer
+              offices={filteredOffices}
+              criteria={criteria}
+              onChangeCriteria={setCriteria}
+              onResetFilters={() => setCriteria(INITIAL_FILTERS)}
+              onSelectOffice={(office) => setSelectedOffice(office)}
+              onBookOffice={(office) => handleOpenBookingForOffice(office)}
+              onNavigate={navigate}
+            />
+            <FaqAndGuides onNavigate={navigate} />
+            <ProcessAndTestimonials onOpenBooking={() => handleOpenBookingForOffice(undefined)} />
+          </>
+        )}
       </main>
 
-      <Footer />
+      <Footer onNavigate={navigate} />
 
       <OfficeDetailModal
         office={selectedOffice}

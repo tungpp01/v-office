@@ -1,10 +1,24 @@
 import { Building2, Mail, MapPin, Phone } from "lucide-react";
+import { DISTRICTS } from "../types/office";
+import { SEO_ARTICLES } from "../data/articles";
+import { getArticlePath, getDistrictPath } from "../lib/seoRoutes";
 
-export function Footer() {
+interface FooterProps {
+  onNavigate?: (path: string) => void;
+}
+
+export function Footer({ onNavigate }: FooterProps) {
+  const handleLink = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
+    if (onNavigate) {
+      e.preventDefault();
+      onNavigate(path);
+    }
+  };
+
   return (
     <footer id="lien-he" className="border-t border-[#F2C9A5]/12 bg-[#0D0907] py-14 text-[#A8998E]">
       <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-4">
           <div>
             <div className="flex items-center gap-2 text-[19px] font-semibold text-[#FAF5F0]">
               <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#F2C9A5] text-[#1A110C]">
@@ -14,9 +28,9 @@ export function Footer() {
                 V-Office<span className="text-[#F2C9A5]">.</span>
               </span>
             </div>
-            <p className="mt-3 max-w-[300px] text-[13px] leading-relaxed">
-              Nền tảng tư vấn & cho thuê văn phòng hạng A, B, văn phòng trọn gói và coworking tại
-              thủ đô Hà Nội.
+            <p className="mt-3 text-[13px] leading-relaxed">
+              Hệ thống 10 cơ sở cho thuê văn phòng trọn gói, truyền thống, coworking và văn phòng
+              ảo tại 7 quận Hà Nội.
             </p>
           </div>
 
@@ -36,10 +50,44 @@ export function Footer() {
             </p>
           </div>
 
-          <div className="space-y-2 text-[13px]">
-            <p className="font-semibold text-[#FAF5F0]">Khu vực trọng điểm</p>
-            <p>Cầu Giấy • Thanh Xuân • Ba Đình • Đống Đa</p>
-            <p>Nam Từ Liêm • Hà Đông • Hoàng Mai</p>
+          <div className="text-[13px]">
+            <p className="font-semibold text-[#FAF5F0]">Văn phòng theo quận</p>
+            <ul className="mt-2.5 grid grid-cols-2 gap-1.5">
+              {DISTRICTS.map((d) => {
+                const href = getDistrictPath(d);
+                return (
+                  <li key={d}>
+                    <a
+                      href={href}
+                      onClick={(e) => handleLink(e, href)}
+                      className="transition-colors hover:text-[#F2C9A5]"
+                    >
+                      Quận {d}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+
+          <div className="text-[13px]">
+            <p className="font-semibold text-[#FAF5F0]">Cẩm nang SEO</p>
+            <ul className="mt-2.5 space-y-2">
+              {SEO_ARTICLES.map((a) => {
+                const href = getArticlePath(a.slug);
+                return (
+                  <li key={a.slug}>
+                    <a
+                      href={href}
+                      onClick={(e) => handleLink(e, href)}
+                      className="line-clamp-1 transition-colors hover:text-[#F2C9A5]"
+                    >
+                      {a.title}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         </div>
 
