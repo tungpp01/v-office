@@ -3,6 +3,7 @@
 - **Ngày:** 2026-12-23
 - **Nhánh Git:** `feat/avelor-apple-ui` (tách từ `feat/phase1-leads-db`, không ảnh hưởng `main`)
 - **Repository:** https://github.com/tungpp01/v-office
+- **Vercel Preview (READY):** https://v-office-j3i9pcylg-tungpp001s-projects.vercel.app (deployment `dpl_31Qqizzo8E62ZXcHPeTenN4FqG15`, không ghi đè Production)
 
 ---
 
