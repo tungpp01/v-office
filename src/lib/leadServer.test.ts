@@ -269,4 +269,40 @@ describe("handleCreateLead", () => {
     expect(res.body.hotline).toBe(HOTLINE_FALLBACK);
     expect(deps.insertLead).not.toHaveBeenCalled();
   });
+
+  it("stores sanitized UTM/gclid attribution and escapes it in the notification email", async () => {
+    const deps = createMockDeps();
+    const res = await handleCreateLead(
+      {
+        method: "POST",
+        body: {
+          ...validBody,
+          utmSource: "google",
+          utmMedium: "cpc",
+          utmCampaign: "hanoi_<script>",
+          utmTerm: "van phong cau giay",
+          gclid: "Cj0KCQiA999",
+          landingPage: "/cho-thue-van-phong-cau-giay",
+        },
+        clientIp: "1.2.3.4",
+      },
+      deps
+    );
+
+    expect(res.status).toBe(201);
+    expect(deps.insertLead).toHaveBeenCalledWith(
+      expect.objectContaining({
+        utm_source: "google",
+        utm_medium: "cpc",
+        utm_campaign: "hanoi_<script>",
+        utm_term: "van phong cau giay",
+        gclid: "Cj0KCQiA999",
+        landing_page: "/cho-thue-van-phong-cau-giay",
+      })
+    );
+    const emailCall = (deps.sendNotificationEmail as ReturnType<typeof vi.fn>).mock.calls[0][0];
+    expect(emailCall.html).toContain("source=google");
+    expect(emailCall.html).toContain("hanoi_&lt;script&gt;");
+    expect(emailCall.html).not.toContain("<script>");
+  });
 });

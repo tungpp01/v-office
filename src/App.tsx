@@ -3,6 +3,7 @@ import { HANOI_OFFICES } from "./data/offices";
 import { filterOffices, type OfficeFilterCriteria } from "./lib/officeUtils";
 import { parseRoute } from "./lib/seoRoutes";
 import { applySeoToDocument, buildSeoPayload } from "./lib/seo";
+import { captureAttribution, initGoogleTags } from "./lib/tracking";
 import type { District, OfficeListing, OfficeType } from "./types/office";
 import { Navbar } from "./components/Navbar";
 import { Hero } from "./components/Hero";
@@ -19,6 +20,7 @@ import { FloatingContactBar } from "./components/FloatingContactBar";
 import { DistrictSeoPage } from "./components/DistrictSeoPage";
 import { BuildingSeoPage } from "./components/BuildingSeoPage";
 import { ArticleSeoPage } from "./components/ArticleSeoPage";
+import { PrivacyPolicyPage } from "./components/PrivacyPolicyPage";
 
 const INITIAL_FILTERS: OfficeFilterCriteria = {
   query: "",
@@ -61,6 +63,11 @@ export function App() {
     const onPopState = () => setPathname(window.location.pathname || "/");
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+
+  useEffect(() => {
+    captureAttribution();
+    initGoogleTags();
   }, []);
 
   useEffect(() => {
@@ -127,6 +134,8 @@ export function App() {
       />
 
       <main>
+        {route.kind === "privacy" && <PrivacyPolicyPage onNavigate={navigate} />}
+
         {route.kind === "district" && (
           <DistrictSeoPage
             district={route.district}

@@ -11,6 +11,13 @@ export interface LeadRequestBody {
   idempotencyKey?: unknown;
   website?: unknown; // honeypot field
   sourceReferrer?: unknown;
+  utmSource?: unknown;
+  utmMedium?: unknown;
+  utmCampaign?: unknown;
+  utmTerm?: unknown;
+  utmContent?: unknown;
+  gclid?: unknown;
+  landingPage?: unknown;
 }
 
 export interface StoredLeadRecord {
@@ -53,6 +60,13 @@ export interface LeadServerDeps {
     consent_accepted: boolean;
     consent_accepted_at: string;
     source_referrer: string;
+    utm_source: string;
+    utm_medium: string;
+    utm_campaign: string;
+    utm_term: string;
+    utm_content: string;
+    gclid: string;
+    landing_page: string;
     email_status: "pending" | "skipped";
   }) => Promise<StoredLeadRecord>;
   updateLeadEmailStatus: (
@@ -107,8 +121,14 @@ export function buildLeadEmailHtml(lead: {
   preferredDate: string;
   note: string;
   consentAcceptedAt: string;
+  utmSummary?: string;
 }): string {
   const safeNote = lead.note.trim() ? escapeHtml(lead.note.trim()) : "(Không có ghi chú)";
+  const utmRow = lead.utmSummary
+    ? `<tr><td style="padding:8px 0;color:#6e5e53;vertical-align:top;">Nguồn / Ads</td><td style="padding:8px 0;font-size:13px;color:#0f2942;">${escapeHtml(
+        lead.utmSummary
+      )}</td></tr>`
+    : "";
   return `<!doctype html>
 <html lang="vi">
 <body style="font-family:Arial,sans-serif;background:#f8f5f2;padding:24px;color:#1f1510;">
@@ -134,6 +154,7 @@ export function buildLeadEmailHtml(lead: {
         lead.preferredDate
       )}</td></tr>
       <tr><td style="padding:8px 0;color:#6e5e53;vertical-align:top;">Ghi chú</td><td style="padding:8px 0;">${safeNote}</td></tr>
+      ${utmRow}
     </table>
     <p style="margin:18px 0 0;font-size:12px;color:#8a7b70;">Khách hàng đã đồng ý chính sách thu thập thông tin lúc ${escapeHtml(
       lead.consentAcceptedAt
@@ -205,6 +226,10 @@ function sanitizeReferrer(raw: unknown): string {
   const str = asTrimmedString(raw);
   if (!str) return "direct";
   return str.slice(0, 200);
+}
+
+function sanitizeOptionalText(raw: unknown, maxLen: number): string {
+  return asTrimmedString(raw).slice(0, maxLen);
 }
 
 export async function handleCreateLead(
@@ -360,6 +385,14 @@ export async function handleCreateLead(
     `VO-${Date.now().toString().slice(-6)}-${Math.floor(10 + Math.random() * 89)}`;
   const hasRecipients = deps.notifyEmails.length > 0;
 
+  const utmSource = sanitizeOptionalText(input.body.utmSource, 100);
+  const utmMedium = sanitizeOptionalText(input.body.utmMedium, 100);
+  const utmCampaign = sanitizeOptionalText(input.body.utmCampaign, 150);
+  const utmTerm = sanitizeOptionalText(input.body.utmTerm, 150);
+  const utmContent = sanitizeOptionalText(input.body.utmContent, 150);
+  const gclid = sanitizeOptionalText(input.body.gclid, 150);
+  const landingPage = sanitizeOptionalText(input.body.landingPage, 200) || "/";
+
   let savedLead: StoredLeadRecord;
   try {
     savedLead = await deps.insertLead({
@@ -375,6 +408,13 @@ export async function handleCreateLead(
       consent_accepted: true,
       consent_accepted_at: nowIso,
       source_referrer: sanitizeReferrer(input.body.sourceReferrer),
+      utm_source: utmSource,
+      utm_medium: utmMedium,
+      utm_campaign: utmCampaign,
+      utm_term: utmTerm,
+      utm_content: utmContent,
+      gclid,
+      landing_page: landingPage,
       email_status: hasRecipients ? "pending" : "skipped",
     });
   } catch {
@@ -391,6 +431,15 @@ export async function handleCreateLead(
   // 7. Send notification email (with timeout). Failure NEVER rolls back or fails the saved lead!
   let emailStatus: "sent" | "failed" | "skipped" = hasRecipients ? "failed" : "skipped";
   if (hasRecipients) {
+    const utmParts = [
+      utmSource && `source=${utmSource}`,
+      utmMedium && `medium=${utmMedium}`,
+      utmCampaign && `campaign=${utmCampaign}`,
+      utmTerm && `term=${utmTerm}`,
+      gclid && `gclid=${gclid}`,
+      landingPage && `page=${landingPage}`,
+    ].filter(Boolean);
+
     const html = buildLeadEmailHtml({
       referenceCode: savedLead.reference_code,
       fullName,
@@ -400,6 +449,7 @@ export async function handleCreateLead(
       preferredDate,
       note,
       consentAcceptedAt: nowIso,
+      utmSummary: utmParts.length > 0 ? utmParts.join(" | ") : undefined,
     });
 
     const emailResult = await deps.sendNotificationEmail({

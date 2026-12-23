@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { AlertCircle, CalendarCheck2, CheckCircle2, Loader2, Phone, X } from "lucide-react";
 import type { OfficeListing } from "../types/office";
 import { FIELD_LIMITS, validateBooking, type BookingInput } from "../lib/officeUtils";
+import { getStoredAttribution, trackLeadConversion } from "../lib/tracking";
 
 export interface SavedBooking extends BookingInput {
   id: string;
@@ -93,6 +94,7 @@ export function BookingModal({
     setIsSubmitting(true);
 
     try {
+      const attribution = getStoredAttribution();
       const response = await fetch("/api/leads", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -106,7 +108,14 @@ export function BookingModal({
           consentAccepted: form.consentAccepted === true,
           idempotencyKey: idempotencyKeyRef.current,
           website: honeypot,
-          sourceReferrer: document.referrer || "direct",
+          sourceReferrer: attribution.sourceReferrer,
+          utmSource: attribution.utmSource,
+          utmMedium: attribution.utmMedium,
+          utmCampaign: attribution.utmCampaign,
+          utmTerm: attribution.utmTerm,
+          utmContent: attribution.utmContent,
+          gclid: attribution.gclid,
+          landingPage: attribution.landingPage,
         }),
       });
 
@@ -138,6 +147,12 @@ export function BookingModal({
         createdAt: new Date().toISOString(),
       };
       setSubmitted(saved);
+      trackLeadConversion({
+        referenceCode: saved.id,
+        officeId: saved.officeId,
+        officeName: saved.officeName,
+        formLocation: "modal",
+      });
       onSuccess(saved);
     } catch {
       setServerError(

@@ -1,7 +1,8 @@
 import { Building2, Mail, MapPin, Phone } from "lucide-react";
 import { DISTRICTS } from "../types/office";
 import { SEO_ARTICLES } from "../data/articles";
-import { getArticlePath, getDistrictPath } from "../lib/seoRoutes";
+import { getArticlePath, getDistrictPath, PRIVACY_PATH } from "../lib/seoRoutes";
+import { trackCallClick } from "../lib/tracking";
 
 interface FooterProps {
   onNavigate?: (path: string) => void;
@@ -16,7 +17,10 @@ export function Footer({ onNavigate }: FooterProps) {
   };
 
   return (
-    <footer id="lien-he" className="border-t border-white/10 bg-[#0B1F33] py-14 text-slate-300">
+    <footer
+      id="lien-he"
+      className="border-t border-white/10 bg-[#0B1F33] pt-14 pb-24 text-slate-300 md:pb-14"
+    >
       <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-4">
           <div>
@@ -38,7 +42,11 @@ export function Footer({ onNavigate }: FooterProps) {
             <p className="font-semibold text-white">Liên hệ trực tiếp</p>
             <p className="flex items-center gap-2">
               <Phone className="h-4 w-4 text-[#F5C18A]" aria-hidden="true" />
-              <a href="tel:0896928111" className="transition-colors hover:text-[#F5C18A]">
+              <a
+                href="tel:0896928111"
+                onClick={() => trackCallClick("footer")}
+                className="transition-colors hover:text-[#F5C18A]"
+              >
                 Hotline 24/7: 0896928111
               </a>
             </p>
@@ -100,7 +108,17 @@ export function Footer({ onNavigate }: FooterProps) {
 
         <div className="mt-10 flex flex-col items-center justify-between gap-2 border-t border-white/10 pt-6 text-[12px] text-slate-400 sm:flex-row">
           <p>© {new Date().getFullYear()} V-Office Hanoi. All rights reserved.</p>
-          <p>Hệ thống cho thuê văn phòng Hà Nội • Báo giá trực tiếp 0đ phí môi giới.</p>
+          <div className="flex flex-wrap items-center gap-4">
+            <a
+              href={PRIVACY_PATH}
+              onClick={(e) => handleLink(e, PRIVACY_PATH)}
+              className="transition-colors hover:text-[#F5C18A]"
+            >
+              Chính sách bảo mật
+            </a>
+            <span>•</span>
+            <p>Hệ thống cho thuê văn phòng Hà Nội • Báo giá gốc 0đ phí môi giới.</p>
+          </div>
         </div>
       </div>
     </footer>

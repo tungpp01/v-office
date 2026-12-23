@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { AlertCircle, CheckCircle2, Loader2, Phone, Send, ShieldCheck } from "lucide-react";
 import type { OfficeListing } from "../types/office";
 import { FIELD_LIMITS, validateBooking, type BookingInput } from "../lib/officeUtils";
+import { getStoredAttribution, trackLeadConversion } from "../lib/tracking";
 import type { SavedBooking } from "./BookingModal";
 
 interface InlineLeadSectionProps {
@@ -51,6 +52,7 @@ export function InlineLeadSection({ offices, onSuccess }: InlineLeadSectionProps
     setIsSubmitting(true);
 
     try {
+      const attribution = getStoredAttribution();
       const response = await fetch("/api/leads", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -60,7 +62,14 @@ export function InlineLeadSection({ offices, onSuccess }: InlineLeadSectionProps
           consentAccepted: form.consentAccepted === true,
           idempotencyKey: idempotencyKeyRef.current,
           website: honeypot,
-          sourceReferrer: document.referrer || "direct",
+          sourceReferrer: attribution.sourceReferrer,
+          utmSource: attribution.utmSource,
+          utmMedium: attribution.utmMedium,
+          utmCampaign: attribution.utmCampaign,
+          utmTerm: attribution.utmTerm,
+          utmContent: attribution.utmContent,
+          gclid: attribution.gclid,
+          landingPage: attribution.landingPage,
         }),
       });
 
@@ -90,6 +99,12 @@ export function InlineLeadSection({ offices, onSuccess }: InlineLeadSectionProps
         createdAt: new Date().toISOString(),
       };
       setSubmitted(saved);
+      trackLeadConversion({
+        referenceCode: saved.id,
+        officeId: saved.officeId,
+        officeName: saved.officeName,
+        formLocation: "inline_home",
+      });
       onSuccess(saved);
     } catch {
       setServerError("Kết nối mạng bị gián đoạn. Vui lòng thử lại hoặc gọi trực tiếp hotline.");
@@ -313,8 +328,14 @@ export function InlineLeadSection({ offices, onSuccess }: InlineLeadSectionProps
                       className="mt-0.5 h-4 w-4 accent-[#0F2942]"
                     />
                     <span>
-                      Tôi đồng ý để <strong>V-Office</strong> thu thập thông tin trên nhằm liên hệ
-                      tư vấn báo giá và đặt lịch xem văn phòng. *
+                      Tôi đồng ý để <strong>V-Office</strong> thu thập thông tin trên theo{" "}
+                      <a
+                        href="/chinh-sach-bao-mat"
+                        className="font-semibold text-[#0F2942] underline hover:text-[#B4692C]"
+                      >
+                        Chính sách bảo mật
+                      </a>{" "}
+                      nhằm liên hệ tư vấn báo giá và đặt lịch xem văn phòng. *
                     </span>
                   </label>
                   {errors.consentAccepted && (
