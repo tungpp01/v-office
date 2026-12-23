@@ -139,7 +139,7 @@ export function BookingModal({
           </div>
         ) : (
           <>
-            <div className="flex items-center gap-2 text-[13px] font-semibold text-[#0071E3]">
+            <div className="flex items-center gap-2 text-[13px] font-semibold text-[#9E5B30]">
               <CalendarCheck2 className="h-4 w-4" aria-hidden="true" />
               <span>Tư vấn & dẫn xem miễn phí 100%</span>
             </div>
@@ -266,7 +266,7 @@ export function BookingModal({
 
               <button
                 type="submit"
-                className="cursor-pointer mt-2 inline-flex w-full items-center justify-center rounded-full bg-[#0071E3] px-6 py-3 text-[15px] font-medium text-white transition-colors hover:bg-[#0077ED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3]"
+                className="cursor-pointer mt-2 inline-flex w-full items-center justify-center rounded-full bg-[#16100D] px-6 py-3 text-[15px] font-medium text-[#F2C9A5] transition-colors hover:bg-[#2A1E18] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C67B48]"
               >
                 Xác nhận đặt lịch xem miễn phí
               </button>

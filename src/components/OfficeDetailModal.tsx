@@ -71,7 +71,7 @@ export function OfficeDetailModal({ office, onClose, onBookOffice }: OfficeDetai
               {office.name}
             </h3>
             <p className="mt-1 inline-flex items-center gap-1.5 text-[14px] text-white/85">
-              <MapPin className="h-4 w-4 text-[#2997FF]" aria-hidden="true" />
+              <MapPin className="h-4 w-4 text-[#F2C9A5]" aria-hidden="true" />
               <span>{office.address}</span>
             </p>
           </div>
@@ -108,7 +108,7 @@ export function OfficeDetailModal({ office, onClose, onBookOffice }: OfficeDetai
             <ul className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
               {office.amenities.map((item) => (
                 <li key={item} className="flex items-start gap-2 text-[14px] text-[#1D1D1F]/85">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#0071E3]" aria-hidden="true" />
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#9E5B30]" aria-hidden="true" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -119,7 +119,7 @@ export function OfficeDetailModal({ office, onClose, onBookOffice }: OfficeDetai
           <div className="flex flex-col justify-between rounded-[24px] border border-black/[0.06] bg-[#F5F5F7] p-6">
             <div>
               <div className="flex items-center gap-2 text-[#1D1D1F]">
-                <Calculator className="h-5 w-5 text-[#0071E3]" aria-hidden="true" />
+                <Calculator className="h-5 w-5 text-[#9E5B30]" aria-hidden="true" />
                 <h4 className="text-[17px] font-semibold">Ước tính chi phí/tháng</h4>
               </div>
               <p className="mt-1 text-[13px] text-[#6E6E73]">
@@ -158,7 +158,7 @@ export function OfficeDetailModal({ office, onClose, onBookOffice }: OfficeDetai
                   <div className="border-t border-black/[0.06] pt-3">
                     <div className="flex items-baseline justify-between">
                       <span className="font-semibold text-[#1D1D1F]">Tổng tạm tính/tháng</span>
-                      <span className="text-[22px] font-semibold text-[#0071E3]">
+                      <span className="text-[22px] font-semibold text-[#9E5B30]">
                         ${estimate.totalMonthlyUsd.toLocaleString("en-US")}
                       </span>
                     </div>
@@ -180,7 +180,7 @@ export function OfficeDetailModal({ office, onClose, onBookOffice }: OfficeDetai
             <button
               type="button"
               onClick={() => onBookOffice(office)}
-              className="cursor-pointer mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#0071E3] px-6 py-3 text-[15px] font-medium text-white transition-colors hover:bg-[#0077ED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3]"
+              className="cursor-pointer mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#16100D] px-6 py-3 text-[15px] font-medium text-[#F2C9A5] transition-colors hover:bg-[#2A1E18] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C67B48]"
             >
               <CalendarCheck className="h-4 w-4" aria-hidden="true" />
               <span>Đặt lịch xem tòa nhà này</span>

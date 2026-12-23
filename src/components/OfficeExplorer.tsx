@@ -34,16 +34,16 @@ export function OfficeExplorer({
     criteria.grade !== "Tất cả";
 
   return (
-    <section id="khong-gian" className="bg-white py-20 sm:py-28">
+    <section id="khong-gian" className="bg-white py-20 text-[#1F1510] sm:py-28">
       <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
         <ScrollReveal3D>
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <p className="text-[13px] font-semibold tracking-wider text-[#0071E3] uppercase">
+            <p className="text-[12px] font-semibold tracking-[0.2em] text-[#9E5B30] uppercase">
               Danh mục văn phòng Hà Nội
             </p>
-            <h2 className="mt-2 text-[32px] leading-[1.1] font-semibold tracking-[-0.025em] text-[#1D1D1F] sm:text-[44px]">
-              Chọn không gian phù hợp nhất.
+            <h2 className="font-editorial mt-2 text-[34px] leading-[1.1] font-semibold tracking-[-0.02em] text-[#1F1510] sm:text-[46px]">
+              Chọn không gian <span className="italic font-medium text-[#7A5036]">phù hợp nhất.</span>
             </h2>
           </div>
 
@@ -66,7 +66,7 @@ export function OfficeExplorer({
         </div>
 
         {/* Filter Bar */}
-        <div className="mt-8 rounded-[24px] border border-black/[0.06] bg-[#F5F5F7] p-4 sm:p-5">
+        <div className="mt-8 rounded-[24px] border border-[#1F1510]/8 bg-[#FBF7F4] p-4 sm:p-5">
           <div className="grid grid-cols-1 gap-3 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
             <label className="relative flex items-center">
               <Search
@@ -146,10 +146,10 @@ export function OfficeExplorer({
                   key={d}
                   type="button"
                   onClick={() => onChangeCriteria({ ...criteria, district: d })}
-                  className={`cursor-pointer rounded-full px-4 py-1.5 text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] ${
+                  className={`cursor-pointer rounded-full px-4 py-1.5 text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C67B48] ${
                     active
-                      ? "bg-[#1D1D1F] text-white"
-                      : "bg-white text-[#1D1D1F]/80 hover:bg-black/5"
+                      ? "bg-[#16100D] text-[#F2C9A5]"
+                      : "bg-white text-[#1F1510]/80 hover:bg-[#1F1510]/6"
                   }`}
                 >
                   {d === "Tất cả" ? "Tất cả quận" : d}
@@ -172,7 +172,7 @@ export function OfficeExplorer({
             <button
               type="button"
               onClick={onResetFilters}
-              className="cursor-pointer mt-6 inline-flex items-center gap-2 rounded-full bg-[#0071E3] px-6 py-2.5 text-[14px] font-medium text-white transition-colors hover:bg-[#0077ED]"
+              className="cursor-pointer mt-6 inline-flex items-center gap-2 rounded-full bg-[#16100D] px-6 py-2.5 text-[14px] font-medium text-[#F2C9A5] transition-colors hover:bg-[#2A1E18]"
             >
               <RotateCcw className="h-4 w-4" aria-hidden="true" />
               <span>Đặt lại bộ lọc</span>
@@ -183,7 +183,7 @@ export function OfficeExplorer({
             {offices.map((office) => (
               <article
                 key={office.id}
-                className="apple-card group flex flex-col overflow-hidden"
+                className="luxury-card-light group flex flex-col overflow-hidden"
               >
                 <div className="relative aspect-[16/10] overflow-hidden bg-[#E8E8ED]">
                   <img
@@ -206,7 +206,7 @@ export function OfficeExplorer({
                 <div className="flex flex-1 flex-col p-6">
                   <div className="flex items-center justify-between gap-2 text-[12px] font-medium text-[#6E6E73]">
                     <span className="inline-flex items-center gap-1">
-                      <MapPin className="h-3.5 w-3.5 text-[#0071E3]" aria-hidden="true" />
+                      <MapPin className="h-3.5 w-3.5 text-[#9E5B30]" aria-hidden="true" />
                       <span>Quận {office.district}</span>
                     </span>
                     <span>{office.type}</span>
@@ -255,7 +255,7 @@ export function OfficeExplorer({
                     <button
                       type="button"
                       onClick={() => onBookOffice(office)}
-                      className="cursor-pointer inline-flex items-center justify-center gap-1 rounded-full bg-[#0071E3] px-4 py-2 text-[13px] font-medium text-white transition-colors hover:bg-[#0077ED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3]"
+                      className="cursor-pointer inline-flex items-center justify-center gap-1 rounded-full bg-[#16100D] px-4 py-2 text-[13px] font-medium text-[#F2C9A5] transition-colors hover:bg-[#2A1E18] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C67B48]"
                     >
                       <span>Đặt lịch</span>
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

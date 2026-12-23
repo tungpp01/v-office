@@ -43,16 +43,16 @@ const TESTIMONIALS = [
 
 export function ProcessAndTestimonials({ onOpenBooking }: ProcessAndTestimonialsProps) {
   return (
-    <section id="quy-trinh" className="bg-black py-20 text-[#F5F5F7] sm:py-28">
+    <section id="quy-trinh" className="bg-[#0D0907] py-20 text-[#FAF5F0] sm:py-28">
       <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
         <ScrollReveal3D>
         <div className="max-w-[660px]">
-          <p className="text-[13px] font-semibold tracking-wider text-[#2997FF] uppercase">
+          <p className="text-[12px] font-semibold tracking-[0.2em] text-[#E8B892] uppercase">
             Quy trình tinh gọn
           </p>
-          <h2 className="mt-3 text-[32px] leading-[1.1] font-semibold tracking-[-0.025em] text-white sm:text-[48px]">
+          <h2 className="font-editorial mt-3 text-[34px] leading-[1.1] font-semibold tracking-[-0.02em] text-[#FAF5F0] sm:text-[48px]">
             Từ tìm kiếm đến nhận chìa khóa.
-            <span className="block text-[#86868B]">Chỉ trong 3 bước rõ ràng.</span>
+            <span className="block italic font-medium text-[#F2C9A5]">Chỉ trong 3 bước rõ ràng.</span>
           </h2>
         </div>
 
@@ -62,18 +62,18 @@ export function ProcessAndTestimonials({ onOpenBooking }: ProcessAndTestimonials
             return (
               <div
                 key={item.step}
-                className="rounded-[24px] border border-white/10 bg-[#1D1D1F] p-8"
+                className="luxury-card-dark p-8"
               >
                 <div className="flex items-center justify-between">
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-white/10 text-[#2997FF]">
+                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#F2C9A5]/12 text-[#F2C9A5]">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
-                  <span className="text-[13px] font-semibold tracking-widest text-[#86868B]">
+                  <span className="text-[13px] font-semibold tracking-widest text-[#A8998E]">
                     {item.step}
                   </span>
                 </div>
-                <h3 className="mt-6 text-[20px] font-semibold text-white">{item.title}</h3>
-                <p className="mt-2.5 text-[15px] leading-relaxed text-[#A1A1A6]">{item.desc}</p>
+                <h3 className="mt-6 text-[20px] font-semibold text-[#FAF5F0]">{item.title}</h3>
+                <p className="mt-2.5 text-[15px] leading-relaxed text-[#B8A99D]">{item.desc}</p>
               </div>
             );
           })}
@@ -84,34 +84,34 @@ export function ProcessAndTestimonials({ onOpenBooking }: ProcessAndTestimonials
           {TESTIMONIALS.map((t) => (
             <figure
               key={t.author}
-              className="rounded-[24px] border border-white/10 bg-white/[0.04] p-8"
+              className="rounded-[24px] border border-[#F2C9A5]/14 bg-white/[0.03] p-8"
             >
-              <Quote className="h-6 w-6 text-[#2997FF]" aria-hidden="true" />
-              <blockquote className="mt-4 text-[17px] leading-relaxed text-white/90">
+              <Quote className="h-6 w-6 text-[#F2C9A5]" aria-hidden="true" />
+              <blockquote className="mt-4 text-[17px] leading-relaxed text-[#FAF5F0]/90">
                 “{t.quote}”
               </blockquote>
               <figcaption className="mt-6">
-                <span className="block text-[15px] font-semibold text-white">{t.author}</span>
-                <span className="block text-[13px] text-[#86868B]">{t.role}</span>
+                <span className="block text-[15px] font-semibold text-[#FAF5F0]">{t.author}</span>
+                <span className="block text-[13px] text-[#A8998E]">{t.role}</span>
               </figcaption>
             </figure>
           ))}
         </div>
 
         {/* Final Dark CTA Banner */}
-        <div className="mt-16 flex flex-col items-center justify-between gap-6 rounded-[28px] border border-white/10 bg-gradient-to-r from-[#1D1D1F] via-[#1D1D1F] to-[#0B2239] p-8 text-center sm:flex-row sm:p-12 sm:text-left">
+        <div className="mt-16 flex flex-col items-center justify-between gap-6 rounded-[28px] border border-[#F2C9A5]/20 bg-gradient-to-r from-[#1A110C] via-[#1A110C] to-[#341E12] p-8 text-center sm:flex-row sm:p-12 sm:text-left">
           <div>
-            <h3 className="text-[26px] font-semibold tracking-tight text-white sm:text-[32px]">
+            <h3 className="font-editorial text-[26px] font-semibold tracking-tight text-[#FAF5F0] sm:text-[34px]">
               Sẵn sàng nâng cấp văn phòng tại Hà Nội?
             </h3>
-            <p className="mt-2 text-[15px] text-[#A1A1A6]">
+            <p className="mt-2 text-[15px] text-[#B8A99D]">
               Nhận bộ đề xuất mặt bằng cá nhân hóa và lịch khảo sát miễn phí ngay hôm nay.
             </p>
           </div>
           <button
             type="button"
             onClick={onOpenBooking}
-            className="cursor-pointer shrink-0 rounded-full bg-[#0071E3] px-7 py-3.5 text-[15px] font-medium text-white transition-colors hover:bg-[#0077ED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2997FF]"
+            className="cursor-pointer shrink-0 rounded-full bg-[#F2C9A5] px-7 py-3.5 text-[15px] font-semibold text-[#1A110C] transition-colors hover:bg-[#F7D8BC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2C9A5]"
           >
             Nhận tư vấn miễn phí
           </button>

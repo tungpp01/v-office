@@ -38,7 +38,7 @@ const CHAPTERS: StoryChapter[] = [
     districtFilter: "Ba Đình",
     imageUrl:
       "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=85",
-    accentGlow: "from-[#0071E3]/35 via-[#2997FF]/15 to-transparent",
+    accentGlow: "from-[#C67B48]/35 via-[#F2C9A5]/15 to-transparent",
     baseRotateY: -8,
     baseRotateX: 4,
   },
@@ -57,7 +57,7 @@ const CHAPTERS: StoryChapter[] = [
     districtFilter: "Hoàn Kiếm",
     imageUrl:
       "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1400&q=85",
-    accentGlow: "from-[#30D158]/30 via-[#0071E3]/15 to-transparent",
+    accentGlow: "from-[#E8B892]/30 via-[#8C4B27]/20 to-transparent",
     baseRotateY: 6,
     baseRotateX: 3,
   },
@@ -76,7 +76,7 @@ const CHAPTERS: StoryChapter[] = [
     districtFilter: "Nam Từ Liêm",
     imageUrl:
       "https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1400&q=85",
-    accentGlow: "from-[#BF5AF2]/30 via-[#0071E3]/20 to-transparent",
+    accentGlow: "from-[#D99B66]/35 via-[#C67B48]/18 to-transparent",
     baseRotateY: -5,
     baseRotateX: 5,
   },
@@ -164,19 +164,19 @@ export function StorytellingJourney({ onExploreDistrict }: StorytellingJourneyPr
     <section
       ref={sectionRef}
       id="cau-chuyen"
-      className="relative bg-[#0B0B0D] py-24 text-[#F5F5F7] sm:py-32"
+      className="relative bg-[#120C09] py-24 text-[#FAF5F0] sm:py-32"
       aria-label="Câu chuyện chọn không gian văn phòng V-Office"
     >
       <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
         <ScrollReveal3D>
           <div className="max-w-[720px]">
-            <p className="inline-flex items-center gap-2 text-[13px] font-semibold tracking-wider text-[#2997FF] uppercase">
+            <p className="inline-flex items-center gap-2 text-[12px] font-semibold tracking-[0.2em] text-[#E8B892] uppercase">
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Câu chuyện V-Office</span>
             </p>
-            <h2 className="mt-3 text-[34px] leading-[1.08] font-semibold tracking-[-0.028em] text-white sm:text-[52px]">
+            <h2 className="font-editorial mt-3 text-[34px] leading-[1.08] font-semibold tracking-[-0.02em] text-[#FAF5F0] sm:text-[52px]">
               Hành trình kiến tạo
-              <span className="block text-[#86868B]">trụ sở xứng tầm tại Hà Nội.</span>
+              <span className="block italic font-medium text-[#F2C9A5]">trụ sở xứng tầm tại Hà Nội.</span>
             </h2>
           </div>
         </ScrollReveal3D>
@@ -190,10 +190,10 @@ export function StorytellingJourney({ onExploreDistrict }: StorytellingJourneyPr
                 key={chap.id}
                 type="button"
                 onClick={() => setActiveIndex(idx)}
-                className={`cursor-pointer inline-flex items-center gap-2 rounded-full px-4 py-2 text-[13px] font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2997FF] ${
+                className={`cursor-pointer inline-flex items-center gap-2 rounded-full px-4 py-2 text-[13px] font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2C9A5] ${
                   isActive
-                    ? "bg-white text-[#1D1D1F]"
-                    : "border border-white/15 bg-white/[0.04] text-white/75 hover:bg-white/[0.1]"
+                    ? "bg-[#F2C9A5] text-[#1A110C]"
+                    : "border border-[#F2C9A5]/20 bg-white/[0.03] text-[#FAF5F0]/75 hover:bg-white/[0.08]"
                 }`}
               >
                 <span className="font-semibold">{chap.number}</span>
@@ -219,31 +219,31 @@ export function StorytellingJourney({ onExploreDistrict }: StorytellingJourneyPr
                   onClick={() => setActiveIndex(idx)}
                   className={`cursor-pointer rounded-[26px] border p-7 transition-all duration-500 sm:p-9 ${
                     isActive
-                      ? "border-white/25 bg-[#1D1D1F] shadow-[0_24px_60px_rgba(0,0,0,0.45)]"
-                      : "border-white/[0.07] bg-white/[0.02] opacity-60 hover:opacity-90"
+                      ? "border-[#F2C9A5]/35 bg-[#1D140F] shadow-[0_24px_60px_rgba(0,0,0,0.5)]"
+                      : "border-[#F2C9A5]/10 bg-white/[0.02] opacity-60 hover:opacity-90"
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-[12px] font-semibold tracking-wider text-[#2997FF] uppercase">
+                    <span className="text-[12px] font-semibold tracking-wider text-[#E8B892] uppercase">
                       {chap.eyebrow}
                     </span>
-                    <span className="text-[12px] font-medium text-[#86868B]">{chap.badge}</span>
+                    <span className="text-[12px] font-medium text-[#A8998E]">{chap.badge}</span>
                   </div>
 
-                  <h3 className="mt-3 text-[24px] leading-snug font-semibold tracking-[-0.02em] text-white sm:text-[28px]">
+                  <h3 className="font-editorial mt-3 text-[24px] leading-snug font-semibold tracking-[-0.015em] text-[#FAF5F0] sm:text-[28px]">
                     {chap.title}
                   </h3>
-                  <p className="mt-2 text-[15px] font-medium text-white/80">{chap.subtitle}</p>
-                  <p className="mt-3 text-[15px] leading-relaxed text-[#A1A1A6]">
+                  <p className="mt-2 text-[15px] font-medium text-[#F2C9A5]/90">{chap.subtitle}</p>
+                  <p className="mt-3 text-[15px] leading-relaxed text-[#B8A99D]">
                     {chap.narrative}
                   </p>
 
-                  <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-5">
+                  <div className="mt-6 flex items-center justify-between border-t border-[#F2C9A5]/12 pt-5">
                     <div>
-                      <span className="block text-[22px] font-semibold text-white">
+                      <span className="block text-[22px] font-semibold text-[#FAF5F0]">
                         {chap.metricValue}
                       </span>
-                      <span className="text-[12px] text-[#86868B]">{chap.metricLabel}</span>
+                      <span className="text-[12px] text-[#A8998E]">{chap.metricLabel}</span>
                     </div>
                     <button
                       type="button"
@@ -251,7 +251,7 @@ export function StorytellingJourney({ onExploreDistrict }: StorytellingJourneyPr
                         e.stopPropagation();
                         onExploreDistrict(chap.districtFilter);
                       }}
-                      className="cursor-pointer inline-flex items-center gap-1.5 rounded-full bg-white/10 px-4 py-2 text-[13px] font-medium text-white transition-colors hover:bg-[#0071E3]"
+                      className="cursor-pointer inline-flex items-center gap-1.5 rounded-full bg-[#F2C9A5]/12 px-4 py-2 text-[13px] font-medium text-[#F2C9A5] transition-colors hover:bg-[#F2C9A5] hover:text-[#1A110C]"
                     >
                       <span>Xem quận {chap.districtFilter}</span>
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -281,12 +281,12 @@ export function StorytellingJourney({ onExploreDistrict }: StorytellingJourneyPr
               />
 
               <div
-                className="preserve-3d relative rounded-[30px] border border-white/15 bg-[#141416] p-3 shadow-[0_32px_90px_rgba(0,0,0,0.75)] transition-transform duration-500 ease-out will-change-transform"
+                className="preserve-3d relative rounded-[30px] border border-[#F2C9A5]/20 bg-[#1A110C] p-3 shadow-[0_32px_90px_rgba(0,0,0,0.75)] transition-transform duration-500 ease-out will-change-transform"
                 style={{
                   transform: `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`,
                 }}
               >
-                <div className="relative aspect-[4/3] overflow-hidden rounded-[22px] bg-[#1D1D1F]">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-[22px] bg-[#16100D]">
                   <img
                     key={current.id}
                     src={current.imageUrl}
@@ -309,42 +309,42 @@ export function StorytellingJourney({ onExploreDistrict }: StorytellingJourneyPr
                   {/* Bottom overlay caption inside the 3D frame */}
                   <div className="absolute inset-x-5 bottom-5 flex items-end justify-between gap-4">
                     <div>
-                      <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#2997FF]">
+                      <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#F2C9A5]">
                         <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>{current.locationLabel}</span>
                       </span>
-                      <p className="mt-1 text-[19px] font-semibold text-white">
+                      <p className="font-editorial mt-1 text-[20px] font-semibold text-white">
                         {current.eyebrow}
                       </p>
                     </div>
-                    <span className="text-[36px] leading-none font-bold tracking-tighter text-white/25">
+                    <span className="font-editorial text-[38px] leading-none font-bold tracking-tighter text-[#F2C9A5]/30">
                       {current.number}
                     </span>
                   </div>
                 </div>
 
                 {/* Floating 3D Depth Card — Top Right */}
-                <div className="layer-z-40 pointer-events-none absolute top-6 right-6 hidden rounded-2xl border border-white/20 bg-black/70 px-4 py-2.5 backdrop-blur-xl sm:block">
+                <div className="layer-z-40 pointer-events-none absolute top-6 right-6 hidden rounded-2xl border border-[#F2C9A5]/25 bg-[#1A110C]/80 px-4 py-2.5 backdrop-blur-xl sm:block">
                   <div className="flex items-center gap-2 text-[12px] font-medium text-white">
-                    {activeIndex === 0 && <Compass className="h-4 w-4 text-[#2997FF]" />}
-                    {activeIndex === 1 && <Building2 className="h-4 w-4 text-[#30D158]" />}
-                    {activeIndex === 2 && <KeyRound className="h-4 w-4 text-[#BF5AF2]" />}
+                    {activeIndex === 0 && <Compass className="h-4 w-4 text-[#F2C9A5]" />}
+                    {activeIndex === 1 && <Building2 className="h-4 w-4 text-[#F2C9A5]" />}
+                    {activeIndex === 2 && <KeyRound className="h-4 w-4 text-[#F2C9A5]" />}
                     <span>{current.badge}</span>
                   </div>
                 </div>
 
                 {/* Floating 3D Depth Metric Pill — Bottom Left */}
-                <div className="layer-z-60 mt-3 grid grid-cols-3 gap-2.5 rounded-2xl border border-white/10 bg-white/[0.04] p-3.5 text-center backdrop-blur-md">
+                <div className="layer-z-60 mt-3 grid grid-cols-3 gap-2.5 rounded-2xl border border-[#F2C9A5]/15 bg-white/[0.03] p-3.5 text-center backdrop-blur-md">
                   <div>
-                    <span className="block text-[11px] text-[#86868B]">Chương</span>
+                    <span className="block text-[11px] text-[#A8998E]">Chương</span>
                     <strong className="text-[14px] text-white">{current.number} / 03</strong>
                   </div>
-                  <div className="border-x border-white/10">
-                    <span className="block text-[11px] text-[#86868B]">Điểm nhấn</span>
-                    <strong className="text-[14px] text-[#2997FF]">{current.metricValue}</strong>
+                  <div className="border-x border-[#F2C9A5]/15">
+                    <span className="block text-[11px] text-[#A8998E]">Điểm nhấn</span>
+                    <strong className="text-[14px] text-[#F2C9A5]">{current.metricValue}</strong>
                   </div>
                   <div>
-                    <span className="block text-[11px] text-[#86868B]">Khu vực</span>
+                    <span className="block text-[11px] text-[#A8998E]">Khu vực</span>
                     <strong className="text-[14px] text-white">{current.districtFilter}</strong>
                   </div>
                 </div>

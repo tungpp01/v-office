@@ -76,7 +76,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F5F7] text-[#1D1D1F]">
+    <div className="min-h-screen bg-[#0D0907] text-[#FAF5F0]">
       <Navbar
         onOpenBooking={() => handleOpenBookingForOffice(undefined)}
         bookingCount={savedBookings.length}
