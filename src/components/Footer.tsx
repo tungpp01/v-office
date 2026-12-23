@@ -38,11 +38,18 @@ export function Footer({ onNavigate }: FooterProps) {
             <p className="font-semibold text-[#FAF5F0]">Liên hệ trực tiếp</p>
             <p className="flex items-center gap-2">
               <Phone className="h-4 w-4 text-[#F2C9A5]" aria-hidden="true" />
-              <span>Hotline 24/7: 090 123 4567</span>
+              <a href="tel:0896928111" className="transition-colors hover:text-[#F2C9A5]">
+                Hotline 24/7: 0896928111
+              </a>
             </p>
             <p className="flex items-center gap-2">
               <Mail className="h-4 w-4 text-[#F2C9A5]" aria-hidden="true" />
-              <span>tu-van@v-office.vn</span>
+              <a
+                href="mailto:officevietnamv@gmail.com"
+                className="transition-colors hover:text-[#F2C9A5]"
+              >
+                officevietnamv@gmail.com
+              </a>
             </p>
             <p className="flex items-start gap-2">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#F2C9A5]" aria-hidden="true" />

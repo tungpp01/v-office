@@ -26,8 +26,8 @@ function buildOrganizationSchema() {
     "@type": "RealEstateAgent",
     name: "V-Office Hà Nội",
     url: SITE_URL,
-    telephone: "+84-90-123-4567",
-    email: "tu-van@v-office.vn",
+    telephone: "+84-896-928-111",
+    email: "officevietnamv@gmail.com",
     areaServed: "Hà Nội, Việt Nam",
     address: {
       "@type": "PostalAddress",
@@ -114,7 +114,7 @@ export function buildSeoPayload(route: AppRoute): SeoHeadPayload {
           description: office.description,
           image: office.imageUrl,
           url: canonical,
-          telephone: "+84-90-123-4567",
+          telephone: "+84-896-928-111",
           priceRange: `$${office.pricePerSqmUsd}/m²`,
           address: {
             "@type": "PostalAddress",
