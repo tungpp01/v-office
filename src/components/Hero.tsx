@@ -170,8 +170,8 @@ export function Hero({ onQuickSearch, onOpenBooking }: HeroProps) {
             </h1>
 
             <p className="mt-5 max-w-[460px] text-[16px] leading-[1.65] text-[#B8A99D]">
-              Hành trình tương tác khám phá hơn 50 tòa nhà hạng A, B, văn phòng trọn gói và
-              coworking tại 6 quận trung tâm Hà Nội — minh bạch giá thuê, 0đ phí môi giới.
+              Kết nối trực tiếp hơn 50 tòa nhà hạng A, B, văn phòng trọn gói và coworking tại 6
+              quận trung tâm Hà Nội — minh bạch giá thuê, 0đ phí môi giới.
             </p>
 
             {/* Champagne Pill CTA + Circular Play Button */}
@@ -185,8 +185,8 @@ export function Hero({ onQuickSearch, onOpenBooking }: HeroProps) {
               </a>
 
               <a
-                href="#cau-chuyen"
-                aria-label="Xem hành trình câu chuyện 3 chương"
+                href="#loi-the"
+                aria-label="Xem lợi thế V-Office"
                 className="cursor-pointer inline-flex h-12 w-12 items-center justify-center rounded-full border border-[#F2C9A5]/35 bg-white/[0.03] text-[#F2C9A5] transition-all hover:border-[#F2C9A5] hover:bg-[#F2C9A5]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2C9A5]"
               >
                 <Play className="ml-0.5 h-4 w-4 fill-current" aria-hidden="true" />

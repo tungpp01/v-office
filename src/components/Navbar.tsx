@@ -7,7 +7,6 @@ interface NavbarProps {
 }
 
 const NAV_LINKS = [
-  { href: "#cau-chuyen", label: "Câu chuyện" },
   { href: "#loi-the", label: "Lợi thế" },
   { href: "#khong-gian", label: "Không gian" },
   { href: "#quy-trinh", label: "Quy trình" },

@@ -4,7 +4,6 @@ import { filterOffices, type OfficeFilterCriteria } from "./lib/officeUtils";
 import type { District, OfficeListing, OfficeType } from "./types/office";
 import { Navbar } from "./components/Navbar";
 import { Hero } from "./components/Hero";
-import { StorytellingJourney } from "./components/StorytellingJourney";
 import { BentoShowcase } from "./components/BentoShowcase";
 import { OfficeExplorer } from "./components/OfficeExplorer";
 import { OfficeDetailModal } from "./components/OfficeDetailModal";
@@ -87,7 +86,6 @@ export function App() {
           onQuickSearch={handleQuickSearch}
           onOpenBooking={() => handleOpenBookingForOffice(undefined)}
         />
-        <StorytellingJourney onExploreDistrict={handleSelectDistrictFromBento} />
         <BentoShowcase onSelectDistrict={handleSelectDistrictFromBento} />
         <OfficeExplorer
           offices={filteredOffices}
