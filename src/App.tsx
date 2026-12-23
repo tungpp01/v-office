@@ -3,19 +3,24 @@ import { HANOI_OFFICES } from "./data/offices";
 import { filterOffices, type OfficeFilterCriteria } from "./lib/officeUtils";
 import { parseRoute } from "./lib/seoRoutes";
 import { applySeoToDocument, buildSeoPayload } from "./lib/seo";
+import { captureAttribution, initGoogleTags } from "./lib/tracking";
 import type { District, OfficeListing, OfficeType } from "./types/office";
 import { Navbar } from "./components/Navbar";
 import { Hero } from "./components/Hero";
+import { ServicePackages } from "./components/ServicePackages";
 import { BentoShowcase } from "./components/BentoShowcase";
 import { OfficeExplorer } from "./components/OfficeExplorer";
+import { InlineLeadSection } from "./components/InlineLeadSection";
 import { OfficeDetailModal } from "./components/OfficeDetailModal";
 import { BookingModal, type SavedBooking } from "./components/BookingModal";
 import { FaqAndGuides } from "./components/FaqSection";
 import { ProcessAndTestimonials } from "./components/ProcessAndTestimonials";
 import { Footer } from "./components/Footer";
+import { FloatingContactBar } from "./components/FloatingContactBar";
 import { DistrictSeoPage } from "./components/DistrictSeoPage";
 import { BuildingSeoPage } from "./components/BuildingSeoPage";
 import { ArticleSeoPage } from "./components/ArticleSeoPage";
+import { PrivacyPolicyPage } from "./components/PrivacyPolicyPage";
 
 const INITIAL_FILTERS: OfficeFilterCriteria = {
   query: "",
@@ -61,6 +66,11 @@ export function App() {
   }, []);
 
   useEffect(() => {
+    captureAttribution();
+    initGoogleTags();
+  }, []);
+
+  useEffect(() => {
     applySeoToDocument(buildSeoPayload(route));
   }, [route]);
 
@@ -91,6 +101,11 @@ export function App() {
     scrollToExplorer();
   };
 
+  const handleSelectTypeFromPackages = (type: OfficeType) => {
+    setCriteria((prev) => ({ ...prev, type }));
+    scrollToExplorer();
+  };
+
   const handleOpenBookingForOffice = (office?: OfficeListing) => {
     setSelectedOffice(null);
     setBookingOfficeId(office?.id);
@@ -110,7 +125,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0D0907] text-[#FAF5F0]">
+    <div className="min-h-screen bg-[#F5F5F7] text-[#0F172A]">
       <Navbar
         onOpenBooking={() => handleOpenBookingForOffice(undefined)}
         bookingCount={savedBookings.length}
@@ -119,6 +134,8 @@ export function App() {
       />
 
       <main>
+        {route.kind === "privacy" && <PrivacyPolicyPage onNavigate={navigate} />}
+
         {route.kind === "district" && (
           <DistrictSeoPage
             district={route.district}
@@ -149,7 +166,14 @@ export function App() {
               onQuickSearch={handleQuickSearch}
               onOpenBooking={() => handleOpenBookingForOffice(undefined)}
             />
-            <BentoShowcase onSelectDistrict={handleSelectDistrictFromBento} />
+            <ServicePackages
+              onSelectType={handleSelectTypeFromPackages}
+              onOpenBooking={() => handleOpenBookingForOffice(undefined)}
+            />
+            <BentoShowcase
+              onSelectDistrict={handleSelectDistrictFromBento}
+              onNavigate={navigate}
+            />
             <OfficeExplorer
               offices={filteredOffices}
               criteria={criteria}
@@ -159,6 +183,10 @@ export function App() {
               onBookOffice={(office) => handleOpenBookingForOffice(office)}
               onNavigate={navigate}
             />
+            <InlineLeadSection
+              offices={HANOI_OFFICES}
+              onSuccess={handleBookingSuccess}
+            />
             <FaqAndGuides onNavigate={navigate} />
             <ProcessAndTestimonials onOpenBooking={() => handleOpenBookingForOffice(undefined)} />
           </>
@@ -166,6 +194,8 @@ export function App() {
       </main>
 
       <Footer onNavigate={navigate} />
+
+      <FloatingContactBar onOpenBooking={() => handleOpenBookingForOffice(undefined)} />
 
       <OfficeDetailModal
         office={selectedOffice}

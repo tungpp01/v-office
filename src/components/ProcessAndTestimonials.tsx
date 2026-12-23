@@ -43,16 +43,16 @@ const TESTIMONIALS = [
 
 export function ProcessAndTestimonials({ onOpenBooking }: ProcessAndTestimonialsProps) {
   return (
-    <section id="quy-trinh" className="bg-[#0D0907] py-20 text-[#FAF5F0] sm:py-28">
+    <section id="quy-trinh" className="bg-[#0F2942] py-20 text-white sm:py-24">
       <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
         <ScrollReveal3D>
         <div className="max-w-[660px]">
-          <p className="text-[12px] font-semibold tracking-[0.2em] text-[#E8B892] uppercase">
+          <p className="text-[12px] font-semibold tracking-[0.2em] text-[#F5C18A] uppercase">
             Quy trình tinh gọn
           </p>
-          <h2 className="font-editorial mt-3 text-[34px] leading-[1.1] font-semibold tracking-[-0.02em] text-[#FAF5F0] sm:text-[48px]">
+          <h2 className="font-editorial mt-3 text-[34px] leading-[1.1] font-semibold tracking-[-0.02em] text-white sm:text-[46px]">
             Từ tìm kiếm đến nhận chìa khóa.
-            <span className="block italic font-medium text-[#F2C9A5]">Chỉ trong 3 bước rõ ràng.</span>
+            <span className="block italic font-medium text-[#F5C18A]">Chỉ trong 3 bước rõ ràng.</span>
           </h2>
         </div>
 
@@ -65,53 +65,53 @@ export function ProcessAndTestimonials({ onOpenBooking }: ProcessAndTestimonials
                 className="luxury-card-dark p-8"
               >
                 <div className="flex items-center justify-between">
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#F2C9A5]/12 text-[#F2C9A5]">
+                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#F5C18A]/15 text-[#F5C18A]">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
-                  <span className="text-[13px] font-semibold tracking-widest text-[#A8998E]">
+                  <span className="text-[13px] font-semibold tracking-widest text-white/45">
                     {item.step}
                   </span>
                 </div>
-                <h3 className="mt-6 text-[20px] font-semibold text-[#FAF5F0]">{item.title}</h3>
-                <p className="mt-2.5 text-[15px] leading-relaxed text-[#B8A99D]">{item.desc}</p>
+                <h3 className="mt-6 text-[20px] font-semibold text-white">{item.title}</h3>
+                <p className="mt-2.5 text-[15px] leading-relaxed text-white/75">{item.desc}</p>
               </div>
             );
           })}
         </div>
 
         {/* Testimonials */}
-        <div className="mt-16 grid grid-cols-1 gap-5 md:grid-cols-2">
+        <div className="mt-14 grid grid-cols-1 gap-5 md:grid-cols-2">
           {TESTIMONIALS.map((t) => (
             <figure
               key={t.author}
-              className="rounded-[24px] border border-[#F2C9A5]/14 bg-white/[0.03] p-8"
+              className="rounded-[26px] border border-white/12 bg-white/[0.04] p-8"
             >
-              <Quote className="h-6 w-6 text-[#F2C9A5]" aria-hidden="true" />
-              <blockquote className="mt-4 text-[17px] leading-relaxed text-[#FAF5F0]/90">
+              <Quote className="h-6 w-6 text-[#F5C18A]" aria-hidden="true" />
+              <blockquote className="mt-4 text-[17px] leading-relaxed text-white/90">
                 “{t.quote}”
               </blockquote>
               <figcaption className="mt-6">
-                <span className="block text-[15px] font-semibold text-[#FAF5F0]">{t.author}</span>
-                <span className="block text-[13px] text-[#A8998E]">{t.role}</span>
+                <span className="block text-[15px] font-semibold text-white">{t.author}</span>
+                <span className="block text-[13px] text-white/60">{t.role}</span>
               </figcaption>
             </figure>
           ))}
         </div>
 
-        {/* Final Dark CTA Banner */}
-        <div className="mt-16 flex flex-col items-center justify-between gap-6 rounded-[28px] border border-[#F2C9A5]/20 bg-gradient-to-r from-[#1A110C] via-[#1A110C] to-[#341E12] p-8 text-center sm:flex-row sm:p-12 sm:text-left">
+        {/* Final Corporate CTA Banner */}
+        <div className="mt-14 flex flex-col items-center justify-between gap-6 rounded-[28px] border border-[#F5C18A]/25 bg-gradient-to-r from-[#0B1F33] via-[#133252] to-[#1D4368] p-8 text-center sm:flex-row sm:p-12 sm:text-left">
           <div>
-            <h3 className="font-editorial text-[26px] font-semibold tracking-tight text-[#FAF5F0] sm:text-[34px]">
+            <h3 className="font-editorial text-[26px] font-semibold tracking-tight text-white sm:text-[34px]">
               Sẵn sàng nâng cấp văn phòng tại Hà Nội?
             </h3>
-            <p className="mt-2 text-[15px] text-[#B8A99D]">
+            <p className="mt-2 text-[15px] text-white/75">
               Nhận bộ đề xuất mặt bằng cá nhân hóa và lịch khảo sát miễn phí ngay hôm nay.
             </p>
           </div>
           <button
             type="button"
             onClick={onOpenBooking}
-            className="cursor-pointer shrink-0 rounded-full bg-[#F2C9A5] px-7 py-3.5 text-[15px] font-semibold text-[#1A110C] transition-colors hover:bg-[#F7D8BC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2C9A5]"
+            className="cursor-pointer shrink-0 rounded-full bg-[#F5C18A] px-7 py-3.5 text-[15px] font-semibold text-[#0F2942] transition-colors hover:bg-[#F9D5AE] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C18A]"
           >
             Nhận tư vấn miễn phí
           </button>

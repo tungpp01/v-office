@@ -26,8 +26,11 @@ export function getArticlePath(slug: string): string {
   return `/cam-nang/${slug}`;
 }
 
+export const PRIVACY_PATH = "/chinh-sach-bao-mat";
+
 export type AppRoute =
   | { kind: "home" }
+  | { kind: "privacy" }
   | { kind: "district"; district: District; slug: string }
   | { kind: "building"; office: OfficeListing }
   | { kind: "article"; article: SeoArticle };
@@ -37,6 +40,10 @@ export function parseRoute(pathname: string): AppRoute {
 
   if (clean === "/") {
     return { kind: "home" };
+  }
+
+  if (clean === PRIVACY_PATH) {
+    return { kind: "privacy" };
   }
 
   if (clean.startsWith("/cho-thue-van-phong-")) {
@@ -69,6 +76,7 @@ export function parseRoute(pathname: string): AppRoute {
 export function getAllSeoPaths(): string[] {
   return [
     "/",
+    PRIVACY_PATH,
     ...DISTRICTS.map((d) => getDistrictPath(d)),
     ...HANOI_OFFICES.map((o) => getBuildingPath(o.id)),
     ...SEO_ARTICLES.map((a) => getArticlePath(a.slug)),

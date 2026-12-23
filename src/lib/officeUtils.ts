@@ -25,7 +25,18 @@ export interface BookingInput {
   officeId: string;
   preferredDate: string;
   note?: string;
+  consentAccepted?: boolean;
 }
+
+export const FIELD_LIMITS = {
+  fullNameMin: 2,
+  fullNameMax: 120,
+  phoneMax: 24,
+  emailMax: 160,
+  officeIdMax: 100,
+  noteMax: 1000,
+  idempotencyKeyMax: 80,
+} as const;
 
 export const DEFAULT_USD_TO_VND = 25400;
 
@@ -113,32 +124,53 @@ export function estimateMonthlyCost(
 
 const VN_PHONE_REGEX = /^(0|\+84)(3|5|7|8|9)\d{8}$/;
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const ISO_DATE_REGEX = /^\d{4}-\d{2}-\d{2}$/;
 
 export function validateBooking(
   input: BookingInput,
   todayIso: string = new Date().toISOString().slice(0, 10)
 ): { valid: boolean; errors: Partial<Record<keyof BookingInput, string>> } {
   const errors: Partial<Record<keyof BookingInput, string>> = {};
+  const trimmedName = input.fullName.trim();
 
-  if (input.fullName.trim().length < 2) {
+  if (trimmedName.length < FIELD_LIMITS.fullNameMin) {
     errors.fullName = "Vui lòng nhập họ và tên (tối thiểu 2 ký tự).";
+  } else if (trimmedName.length > FIELD_LIMITS.fullNameMax) {
+    errors.fullName = `Họ và tên không vượt quá ${FIELD_LIMITS.fullNameMax} ký tự.`;
   }
 
   const normalizedPhone = input.phone.replace(/[\s.-]/g, "");
-  if (!VN_PHONE_REGEX.test(normalizedPhone)) {
-    errors.phone = "Số điện thoại Việt Nam chưa hợp lệ (ví dụ: 0912345678).";
+  if (
+    input.phone.trim().length > FIELD_LIMITS.phoneMax ||
+    !VN_PHONE_REGEX.test(normalizedPhone)
+  ) {
+    errors.phone = "Số điện thoại Việt Nam chưa hợp lệ (ví dụ: 0896928111).";
   }
 
-  if (!EMAIL_REGEX.test(input.email.trim())) {
+  const trimmedEmail = input.email.trim();
+  if (trimmedEmail.length > FIELD_LIMITS.emailMax || !EMAIL_REGEX.test(trimmedEmail)) {
     errors.email = "Vui lòng nhập địa chỉ email hợp lệ.";
   }
 
-  if (!input.officeId.trim()) {
+  const trimmedOfficeId = input.officeId.trim();
+  if (!trimmedOfficeId || trimmedOfficeId.length > FIELD_LIMITS.officeIdMax) {
     errors.officeId = "Vui lòng chọn tòa nhà văn phòng muốn xem.";
   }
 
-  if (!input.preferredDate || input.preferredDate < todayIso) {
+  if (
+    !input.preferredDate ||
+    !ISO_DATE_REGEX.test(input.preferredDate) ||
+    input.preferredDate < todayIso
+  ) {
     errors.preferredDate = "Ngày xem văn phòng phải từ hôm nay trở đi.";
+  }
+
+  if (input.note && input.note.trim().length > FIELD_LIMITS.noteMax) {
+    errors.note = `Ghi chú không vượt quá ${FIELD_LIMITS.noteMax} ký tự.`;
+  }
+
+  if (input.consentAccepted === false) {
+    errors.consentAccepted = "Vui lòng đồng ý cho V-Office liên hệ tư vấn trước khi gửi.";
   }
 
   return {

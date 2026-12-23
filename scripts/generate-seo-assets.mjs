@@ -89,6 +89,7 @@ function injectHeadTags(baseHtml, { title, description, canonical, jsonLd }) {
 
 const sitemapEntries = [
   { loc: `${SITE_URL}/`, priority: "1.0", changefreq: "weekly" },
+  { loc: `${SITE_URL}/chinh-sach-bao-mat`, priority: "0.4", changefreq: "yearly" },
   ...DISTRICTS.map((d) => ({
     loc: `${SITE_URL}/cho-thue-van-phong-${d.slug}`,
     priority: "0.9",
@@ -197,7 +198,27 @@ if (fs.existsSync(path.join(distDir, "index.html"))) {
     fs.writeFileSync(path.join(outDir, "index.html"), html, "utf-8");
   }
 
+  // 4. Pre-render Privacy Policy page
+  {
+    const canonical = `${SITE_URL}/chinh-sach-bao-mat`;
+    const outDir = path.join(distDir, "chinh-sach-bao-mat");
+    fs.mkdirSync(outDir, { recursive: true });
+    const html = injectHeadTags(baseHtml, {
+      title: "Chính Sách Bảo Mật Thông Tin | V-Office Hà Nội",
+      description:
+        "Chính sách thu thập, sử dụng và bảo vệ dữ liệu cá nhân khách hàng khi đăng ký nhận báo giá và đặt lịch xem văn phòng tại V-Office Hà Nội.",
+      canonical,
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        name: "Chính sách bảo mật V-Office Hà Nội",
+        url: canonical,
+      },
+    });
+    fs.writeFileSync(path.join(outDir, "index.html"), html, "utf-8");
+  }
+
   console.log(
-    `[SEO] Generated sitemap.xml (${sitemapEntries.length} URLs) and pre-rendered 20 static SEO HTML pages in dist/.`
+    `[SEO] Generated sitemap.xml (${sitemapEntries.length} URLs) and pre-rendered 21 static SEO HTML pages in dist/.`
   );
 }

@@ -4,6 +4,7 @@ import {
   getArticlePath,
   getBuildingPath,
   getDistrictPath,
+  PRIVACY_PATH,
   SITE_URL,
   type AppRoute,
 } from "./seoRoutes";
@@ -55,6 +56,34 @@ function buildFaqSchema() {
 }
 
 export function buildSeoPayload(route: AppRoute): SeoHeadPayload {
+  if (route.kind === "privacy") {
+    const canonical = `${SITE_URL}${PRIVACY_PATH}`;
+    return {
+      title: "Chính Sách Bảo Mật Thông Tin | V-Office Hà Nội",
+      description:
+        "Chính sách thu thập, sử dụng và bảo vệ dữ liệu cá nhân khách hàng khi đăng ký nhận báo giá và đặt lịch xem văn phòng tại V-Office Hà Nội.",
+      canonical,
+      ogImage: DEFAULT_OG_IMAGE,
+      ogType: "website",
+      jsonLd: [
+        buildOrganizationSchema(),
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Trang chủ", item: SITE_URL },
+            {
+              "@type": "ListItem",
+              position: 2,
+              name: "Chính sách bảo mật",
+              item: canonical,
+            },
+          ],
+        },
+      ],
+    };
+  }
+
   if (route.kind === "district") {
     const offices = HANOI_OFFICES.filter((o) => o.district === route.district);
     const minPrice = offices.length > 0 ? Math.min(...offices.map((o) => o.pricePerSqmUsd)) : 14;

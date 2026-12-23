@@ -12,7 +12,7 @@ export function ArticleSeoPage({ article, onNavigate, onOpenBooking }: ArticleSe
   const related = SEO_ARTICLES.filter((a) => a.slug !== article.slug);
 
   return (
-    <article className="bg-[#0D0907] pt-[88px] text-[#FAF5F0]">
+    <article className="bg-[#0F2942] pt-[88px] text-white">
       <header className="mx-auto max-w-[860px] px-5 pt-8 pb-12 sm:px-8">
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[13px] text-[#A8998E]">
           <a
@@ -52,7 +52,7 @@ export function ArticleSeoPage({ article, onNavigate, onOpenBooking }: ArticleSe
         </div>
       </header>
 
-      <div className="bg-[#FBF7F4] py-16 text-[#1F1510]">
+      <div className="bg-[#F5F5F7] py-16 text-[#0F172A]">
         <div className="mx-auto max-w-[860px] px-5 sm:px-8">
           <div className="space-y-8 rounded-[28px] border border-[#1F1510]/8 bg-white p-7 sm:p-11">
             {article.sections.map((sec) => (

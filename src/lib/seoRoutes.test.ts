@@ -8,18 +8,21 @@ import {
   getBuildingPath,
   getDistrictPath,
   parseRoute,
+  PRIVACY_PATH,
 } from "./seoRoutes";
 
 describe("seoRoutes", () => {
-  it("generates 21 unique clean SEO paths (1 home + 7 districts + 10 buildings + 3 articles)", () => {
+  it("generates 22 unique clean SEO paths (1 home + 1 privacy + 7 districts + 10 buildings + 3 articles)", () => {
     const paths = getAllSeoPaths();
-    expect(paths.length).toBe(1 + DISTRICTS.length + HANOI_OFFICES.length + SEO_ARTICLES.length);
+    expect(paths.length).toBe(2 + DISTRICTS.length + HANOI_OFFICES.length + SEO_ARTICLES.length);
     expect(new Set(paths).size).toBe(paths.length);
     expect(paths.every((p) => p.startsWith("/"))).toBe(true);
+    expect(paths).toContain(PRIVACY_PATH);
   });
 
-  it("parses home, district, building, and article routes accurately", () => {
+  it("parses home, privacy, district, building, and article routes accurately", () => {
     expect(parseRoute("/")).toEqual({ kind: "home" });
+    expect(parseRoute(PRIVACY_PATH)).toEqual({ kind: "privacy" });
 
     const districtRoute = parseRoute(getDistrictPath("Cầu Giấy"));
     expect(districtRoute.kind).toBe("district");

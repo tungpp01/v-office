@@ -23,7 +23,7 @@ export function BuildingSeoPage({ office, onNavigate, onBookOffice }: BuildingSe
   const related = HANOI_OFFICES.filter((o) => o.id !== office.id).slice(0, 3);
 
   return (
-    <div className="bg-[#0D0907] pt-[88px] text-[#FAF5F0]">
+    <div className="bg-[#0F2942] pt-[88px] text-white">
       <section className="mx-auto max-w-[1200px] px-5 pt-8 pb-14 sm:px-8">
         <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-[13px] text-[#A8998E]">
           <a
