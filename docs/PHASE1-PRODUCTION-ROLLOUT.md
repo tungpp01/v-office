@@ -1,6 +1,8 @@
 # Kế hoạch đưa Giai đoạn 1 lên Production (Chỉ thực hiện sau khi PM duyệt)
 
-> **Lưu ý:** Tài liệu này là kế hoạch chuẩn bị. **Không** deploy lên Production (`main`) cho đến khi PM duyệt GĐ1 trên bản Preview.
+> **Cập nhật quyết định:** Dùng trực tiếp project **`v-office-dev`** (`ap-southeast-1`) cho cả Preview và Production (không tạo `v-office-prod`, chi phí Supabase = **\$0/tháng** trong giới hạn 2 project miễn phí cùng `quanoc-dev`). **Lưu ý:** Sau khi test xong nên đánh dấu hoặc xóa các dòng lead test để giữ sạch bảng `leads`.
+
+> **Lưu ý:** **Không** deploy lên Production (`main`) cho đến khi PM duyệt GĐ1 trên bản Preview.
 
 ---
 

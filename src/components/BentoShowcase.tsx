@@ -30,7 +30,7 @@ export function BentoShowcase({ onSelectDistrict }: BentoShowcaseProps) {
               maxTiltDeg={6}
               glareColor="rgba(242, 201, 165, 0.22)"
             >
-              <div className="relative h-full overflow-hidden rounded-[24px] border border-[#F2C9A5]/15 bg-[#16100D] p-8 text-[#FAF5F0] shadow-[0_18px_40px_rgba(22,16,13,0.18)] sm:p-10">
+              <div className="relative h-full overflow-hidden rounded-[28px] border border-[#F2C9A5]/15 bg-[#16100D] p-8 text-[#FAF5F0] shadow-[0_18px_40px_rgba(22,16,13,0.18)] sm:p-10">
                 <div className="flex items-center justify-between">
                   <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#F2C9A5]/12 text-[#F2C9A5]">
                     <Building2 className="h-5 w-5" aria-hidden="true" />

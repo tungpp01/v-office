@@ -69,7 +69,7 @@ export function OfficeExplorer({
         </div>
 
         {/* Filter Bar */}
-        <div className="mt-8 rounded-[24px] border border-[#1F1510]/8 bg-[#FBF7F4] p-4 sm:p-5">
+        <div className="mt-8 rounded-[28px] border border-[#1F1510]/8 bg-[#FBF7F4] p-4 sm:p-5">
           <div className="grid grid-cols-1 gap-3 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
             <label className="relative flex items-center">
               <Search
