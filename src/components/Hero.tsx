@@ -25,32 +25,32 @@ interface HeroScene {
 
 const HERO_SCENES: HeroScene[] = [
   {
-    id: "capital-place",
-    label: "Ba Đình",
-    district: "Ba Đình",
-    building: "Capital Place",
-    priceTag: "$34 / m²",
-    specBadge: "LEED Gold • Hạng A",
+    id: "viet-a",
+    label: "Cầu Giấy",
+    district: "Cầu Giấy",
+    building: "Tòa nhà Việt Á",
+    priceTag: "$20 / m²",
+    specBadge: "Số 9 Duy Tân • Tầng 6",
     imageUrl:
       "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1400&q=85",
   },
   {
-    id: "cornerstone",
-    label: "Hoàn Kiếm",
-    district: "Hoàn Kiếm",
-    building: "CornerStone Building",
-    priceTag: "$38 / m²",
-    specBadge: "Lõi Tài Chính • Hạng A",
+    id: "icon4",
+    label: "Đống Đa",
+    district: "Đống Đa",
+    building: "Tòa nhà ICON4",
+    priceTag: "$26 / m²",
+    specBadge: "243A Đê La Thành • Hạng A",
     imageUrl:
       "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1400&q=85",
   },
   {
-    id: "keangnam-72",
-    label: "Nam Từ Liêm",
-    district: "Nam Từ Liêm",
-    building: "Keangnam Landmark 72",
-    priceTag: "$29 / m²",
-    specBadge: "Trọn Gói • Tầng 45+",
+    id: "ho-guom-plaza",
+    label: "Hà Đông",
+    district: "Hà Đông",
+    building: "Hồ Gươm Plaza",
+    priceTag: "$16 / m²",
+    specBadge: "102 Trần Phú • Tầng 9",
     imageUrl:
       "https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1400&q=85",
   },
@@ -170,8 +170,8 @@ export function Hero({ onQuickSearch, onOpenBooking }: HeroProps) {
             </h1>
 
             <p className="mt-5 max-w-[460px] text-[16px] leading-[1.65] text-[#B8A99D]">
-              Kết nối trực tiếp hơn 50 tòa nhà hạng A, B, văn phòng trọn gói và coworking tại 6
-              quận trung tâm Hà Nội — minh bạch giá thuê, 0đ phí môi giới.
+              Hệ thống 10 cơ sở văn phòng trọn gói, văn phòng ảo, coworking và phòng họp tại 7
+              quận trọng điểm Hà Nội — minh bạch giá thuê, 0đ phí môi giới.
             </p>
 
             {/* Champagne Pill CTA + Circular Play Button */}
@@ -343,7 +343,7 @@ export function Hero({ onQuickSearch, onOpenBooking }: HeroProps) {
                 </span>
                 <div>
                   <p className="text-[13px] font-semibold text-white">0đ phí môi giới</p>
-                  <p className="text-[11px] text-[#B8A99D]">50+ tòa nhà Hà Nội</p>
+                  <p className="text-[11px] text-[#B8A99D]">10 cơ sở tại Hà Nội</p>
                 </div>
               </div>
             </div>
@@ -374,7 +374,7 @@ export function Hero({ onQuickSearch, onOpenBooking }: HeroProps) {
                 className="cursor-pointer w-full bg-transparent text-[14px] font-medium text-[#FAF5F0] focus:outline-none"
               >
                 <option value="Tất cả" className="bg-[#16100D] text-[#FAF5F0]">
-                  Tất cả 6 quận trung tâm
+                  Tất cả 7 quận Hà Nội
                 </option>
                 {DISTRICTS.map((d) => (
                   <option key={d} value={d} className="bg-[#16100D] text-[#FAF5F0]">

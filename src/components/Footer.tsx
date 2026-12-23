@@ -32,14 +32,14 @@ export function Footer() {
             </p>
             <p className="flex items-start gap-2">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#F2C9A5]" aria-hidden="true" />
-              <span>Tầng 12, Capital Place, 29 Liễu Giai, Ba Đình, Hà Nội</span>
+              <span>Tầng 6, Tòa nhà Việt Á, Số 9 Phố Duy Tân, Cầu Giấy, Hà Nội</span>
             </p>
           </div>
 
           <div className="space-y-2 text-[13px]">
             <p className="font-semibold text-[#FAF5F0]">Khu vực trọng điểm</p>
-            <p>Hoàn Kiếm • Ba Đình • Cầu Giấy</p>
-            <p>Đống Đa • Nam Từ Liêm • Thanh Xuân</p>
+            <p>Cầu Giấy • Thanh Xuân • Ba Đình • Đống Đa</p>
+            <p>Nam Từ Liêm • Hà Đông • Hoàng Mai</p>
           </div>
         </div>
 

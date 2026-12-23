@@ -77,7 +77,7 @@ export function OfficeExplorer({
                 type="search"
                 value={criteria.query}
                 onChange={(e) => onChangeCriteria({ ...criteria, query: e.target.value })}
-                placeholder="Tìm tên tòa nhà, tuyến phố (vd: Liễu Giai, Phạm Hùng)..."
+                placeholder="Tìm tên tòa nhà, tuyến phố (vd: Duy Tân, Khuất Duy Tiến, Đội Cấn)..."
                 className="w-full rounded-2xl border border-black/[0.08] bg-white py-2.5 pr-4 pl-10 text-[14px] text-[#1D1D1F] placeholder:text-[#86868B] focus:border-[#0071E3] focus:outline-none focus:ring-2 focus:ring-[#0071E3]/20"
               />
             </label>

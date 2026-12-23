@@ -40,14 +40,14 @@ export function BentoShowcase({ onSelectDistrict }: BentoShowcaseProps) {
                   </span>
                 </div>
                 <p className="font-editorial mt-8 text-[48px] leading-none font-semibold tracking-[-0.02em] text-[#F2C9A5] sm:text-[64px]">
-                  50+
+                  10+
                 </p>
                 <h3 className="mt-3 text-[22px] font-semibold tracking-[-0.015em]">
-                  Tòa nhà đối tác chiến lược tại Hà Nội
+                  Cơ sở văn phòng trực tiếp tại Hà Nội
                 </h3>
                 <p className="mt-2 max-w-[460px] text-[15px] leading-relaxed text-[#B8A99D]">
-                  Cập nhật diện tích trống theo thời gian thực trực tiếp từ ban quản lý tòa nhà —
-                  từ Capital Place, CornerStone đến Keangnam Landmark 72.
+                  Phủ rộng từ trục Duy Tân (Việt Á, 3D Center, Kim Ánh), ICON4, Ladeco, Licogi 13
+                  đến MD Complex, Hồ Gươm Plaza và Minori.
                 </p>
               </div>
             </Tilt3DCard>
@@ -97,7 +97,7 @@ export function BentoShowcase({ onSelectDistrict }: BentoShowcaseProps) {
                 <div>
                   <div className="inline-flex items-center gap-2 text-[13px] font-medium text-[#9E5B30]">
                     <MapPinned className="h-4 w-4" aria-hidden="true" />
-                    <span>Phủ sóng 6 quận trọng điểm</span>
+                    <span>Phủ sóng 7 quận trọng điểm</span>
                   </div>
                   <h3 className="font-editorial mt-2 text-[24px] font-semibold tracking-[-0.015em] text-[#1F1510]">
                     Chọn nhanh khu vực doanh nghiệp bạn muốn đặt trụ sở

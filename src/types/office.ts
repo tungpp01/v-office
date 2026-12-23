@@ -1,14 +1,15 @@
 export type District =
-  | "Hoàn Kiếm"
-  | "Ba Đình"
   | "Cầu Giấy"
+  | "Thanh Xuân"
+  | "Ba Đình"
   | "Đống Đa"
   | "Nam Từ Liêm"
-  | "Thanh Xuân";
+  | "Hà Đông"
+  | "Hoàng Mai";
 
 export type OfficeType =
-  | "Văn phòng truyền thống"
   | "Văn phòng trọn gói"
+  | "Văn phòng truyền thống"
   | "Coworking"
   | "Văn phòng ảo";
 
@@ -35,17 +36,18 @@ export interface OfficeListing {
 }
 
 export const DISTRICTS: District[] = [
-  "Hoàn Kiếm",
-  "Ba Đình",
   "Cầu Giấy",
+  "Thanh Xuân",
+  "Ba Đình",
   "Đống Đa",
   "Nam Từ Liêm",
-  "Thanh Xuân",
+  "Hà Đông",
+  "Hoàng Mai",
 ];
 
 export const OFFICE_TYPES: OfficeType[] = [
-  "Văn phòng truyền thống",
   "Văn phòng trọn gói",
+  "Văn phòng truyền thống",
   "Coworking",
   "Văn phòng ảo",
 ];

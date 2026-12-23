@@ -16,29 +16,29 @@ const defaultCriteria: OfficeFilterCriteria = {
 };
 
 describe("filterOffices", () => {
-  it("returns all listings when no filters are applied", () => {
+  it("returns all 10 Hanoi listings when no filters are applied", () => {
     const result = filterOffices(HANOI_OFFICES, defaultCriteria);
-    expect(result.length).toBe(HANOI_OFFICES.length);
+    expect(result.length).toBe(10);
   });
 
   it("filters by district, type, and grade combined", () => {
     const result = filterOffices(HANOI_OFFICES, {
       ...defaultCriteria,
-      district: "Ba Đình",
+      district: "Đống Đa",
       type: "Văn phòng trọn gói",
       grade: "A",
     });
     expect(result.length).toBe(1);
-    expect(result[0].id).toBe("lotte-center-badinh");
+    expect(result[0].id).toBe("voffice-icon4-de-la-thanh");
   });
 
   it("matches Vietnamese keywords case-insensitively across name, building, and address", () => {
     const result = filterOffices(HANOI_OFFICES, {
       ...defaultCriteria,
-      query: "liễu giai",
+      query: "duy tân",
     });
-    expect(result.length).toBe(2);
-    expect(result.every((o) => o.district === "Ba Đình")).toBe(true);
+    expect(result.length).toBe(3);
+    expect(result.every((o) => o.district === "Cầu Giấy")).toBe(true);
   });
 
   it("sorts by price ascending and descending", () => {
@@ -51,7 +51,7 @@ describe("filterOffices", () => {
   it("returns empty array when no listing matches", () => {
     const result = filterOffices(HANOI_OFFICES, {
       ...defaultCriteria,
-      district: "Hoàn Kiếm",
+      district: "Ba Đình",
       grade: "C",
     });
     expect(result).toEqual([]);
@@ -59,15 +59,15 @@ describe("filterOffices", () => {
 });
 
 describe("estimateMonthlyCost", () => {
-  const sampleOffice = HANOI_OFFICES[0]; // Capital Place: $34 rent + $7 service, 120..1200 sqm
+  const sampleOffice = HANOI_OFFICES[0]; // V-Office Việt Á: $20 rent + $4 service, 15..250 sqm
 
   it("calculates base rent, service fee, total USD and VND accurately", () => {
-    const estimate = estimateMonthlyCost(sampleOffice, 200, 25000);
+    const estimate = estimateMonthlyCost(sampleOffice, 100, 25000);
     expect(estimate.isValid).toBe(true);
-    expect(estimate.baseRentUsd).toBe(6800);
-    expect(estimate.serviceFeeUsd).toBe(1400);
-    expect(estimate.totalMonthlyUsd).toBe(8200);
-    expect(estimate.totalMonthlyVnd).toBe(205000000);
+    expect(estimate.baseRentUsd).toBe(2000);
+    expect(estimate.serviceFeeUsd).toBe(400);
+    expect(estimate.totalMonthlyUsd).toBe(2400);
+    expect(estimate.totalMonthlyVnd).toBe(60000000);
   });
 
   it("rejects zero, negative, or NaN area gracefully", () => {
@@ -77,13 +77,13 @@ describe("estimateMonthlyCost", () => {
   });
 
   it("rejects area outside the building min/max range with a helpful Vietnamese message", () => {
-    const tooSmall = estimateMonthlyCost(sampleOffice, 50);
+    const tooSmall = estimateMonthlyCost(sampleOffice, 5);
     expect(tooSmall.isValid).toBe(false);
-    expect(tooSmall.error).toContain("120");
+    expect(tooSmall.error).toContain("15");
 
-    const tooLarge = estimateMonthlyCost(sampleOffice, 2000);
+    const tooLarge = estimateMonthlyCost(sampleOffice, 500);
     expect(tooLarge.isValid).toBe(false);
-    expect(tooLarge.error).toContain("1200");
+    expect(tooLarge.error).toContain("250");
   });
 });
 
@@ -94,7 +94,7 @@ describe("validateBooking", () => {
         fullName: "Nguyễn Minh Anh",
         phone: "0912345678",
         email: "minhanh@company.vn",
-        officeId: "capital-place-badinh",
+        officeId: "voffice-viet-a-duy-tan",
         preferredDate: "2026-12-25",
       },
       "2026-12-22"
@@ -107,7 +107,7 @@ describe("validateBooking", () => {
         fullName: "Trần Đức Huy",
         phone: "+84987654321",
         email: "huy@startup.io",
-        officeId: "keangnam-landmark72",
+        officeId: "voffice-icon4-de-la-thanh",
         preferredDate: "2026-12-22",
       },
       "2026-12-22"
