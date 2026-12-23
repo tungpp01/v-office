@@ -15,7 +15,7 @@ export function DistrictSeoPage({ district, onNavigate, onBookOffice }: District
   const maxPrice = offices.length > 0 ? Math.max(...offices.map((o) => o.pricePerSqmUsd)) : 26;
 
   return (
-    <div className="bg-[#0D0907] pt-[88px] text-[#FAF5F0]">
+    <div className="bg-[#0F2942] pt-[88px] text-white">
       {/* Dark Editorial Header */}
       <section className="mx-auto max-w-[1200px] px-5 pt-8 pb-16 sm:px-8">
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[13px] text-[#A8998E]">
@@ -49,7 +49,7 @@ export function DistrictSeoPage({ district, onNavigate, onBookOffice }: District
       </section>
 
       {/* Listings Grid */}
-      <section className="bg-[#FBF7F4] py-16 text-[#1F1510]">
+      <section className="bg-[#F5F5F7] py-16 text-[#0F172A]">
         <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {offices.map((office) => {

@@ -1,127 +1,159 @@
 import { ArrowUpRight, Building2, Clock, MapPinned, ShieldCheck } from "lucide-react";
+import { HANOI_OFFICES } from "../data/offices";
 import { DISTRICTS, type District } from "../types/office";
+import { getDistrictPath } from "../lib/seoRoutes";
 import { Tilt3DCard } from "./Tilt3DCard";
 import { ScrollReveal3D } from "./ScrollReveal3D";
 
 interface BentoShowcaseProps {
   onSelectDistrict: (district: District) => void;
+  onNavigate?: (path: string) => void;
 }
 
-export function BentoShowcase({ onSelectDistrict }: BentoShowcaseProps) {
+const DISTRICT_SUBTITLES: Record<District, string> = {
+  "Cầu Giấy": "Thủ phủ công nghệ Duy Tân — kết nối vành đai 3",
+  "Thanh Xuân": "Trục Lê Văn Lương – Khuất Duy Tiến sôi động",
+  "Ba Đình": "Khu vực ngoại giao & trung tâm hành chính",
+  "Đống Đa": "Cửa ngõ nội đô, giao thông đa chiều",
+  "Nam Từ Liêm": "Khu đô thị mới Mỹ Đình — quỹ sàn rộng",
+  "Hà Đông": "Phía Tây tăng trưởng mạnh, chi phí tối ưu",
+  "Hoàng Mai": "Cửa ngõ phía Nam — kết nối nhanh Giải Phóng",
+};
+
+export function BentoShowcase({ onSelectDistrict, onNavigate }: BentoShowcaseProps) {
+  const districtCards = DISTRICTS.map((district) => {
+    const items = HANOI_OFFICES.filter((o) => o.district === district);
+    const minPrice = items.length > 0 ? Math.min(...items.map((o) => o.pricePerSqmUsd)) : 14;
+    const coverImage = items[0]?.imageUrl || HANOI_OFFICES[0].imageUrl;
+    const totalUnits = items.reduce((acc, o) => acc + o.availableUnits, 0);
+    return {
+      district,
+      count: items.length,
+      minPrice,
+      coverImage,
+      totalUnits,
+      subtitle: DISTRICT_SUBTITLES[district],
+    };
+  });
+
   return (
-    <section id="loi-the" className="bg-[#FBF7F4] py-20 text-[#1F1510] sm:py-28">
+    <section id="loi-the" className="bg-[#F5F5F7] py-20 text-[#0F172A] sm:py-24">
       <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
         <ScrollReveal3D>
-          <div className="max-w-[680px]">
-            <p className="text-[12px] font-semibold tracking-[0.2em] text-[#9E5B30] uppercase">
-              Lợi thế V-Office
-            </p>
-            <h2 className="font-editorial mt-3 text-[34px] leading-[1.1] font-semibold tracking-[-0.02em] text-[#1F1510] sm:text-[48px]">
-              Thiết kế cho tốc độ.
-              <span className="block italic font-medium text-[#7A5036]">
-                Minh bạch từng mét vuông.
+          {/* Trust Highlights Bar */}
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+            <div className="luxury-card-light flex items-center gap-4 p-5">
+              <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#0F2942] text-[#F5C18A]">
+                <Building2 className="h-5 w-5" aria-hidden="true" />
               </span>
-            </h2>
+              <div>
+                <p className="text-[18px] font-bold text-[#0F2942]">10 Cơ sở trực tiếp</p>
+                <p className="text-[13px] text-slate-600">Hạng A • B • C tại 7 quận Hà Nội</p>
+              </div>
+            </div>
+
+            <div className="luxury-card-light flex items-center gap-4 p-5">
+              <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#B4692C]/12 text-[#B4692C]">
+                <ShieldCheck className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <div>
+                <p className="text-[18px] font-bold text-[#0F2942]">0đ Phí môi giới</p>
+                <p className="text-[13px] text-slate-600">Báo giá gốc & hỗ trợ đàm phán fit-out</p>
+              </div>
+            </div>
+
+            <div className="luxury-card-light flex items-center gap-4 p-5">
+              <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-emerald-500/12 text-emerald-700">
+                <Clock className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <div>
+                <p className="text-[18px] font-bold text-[#0F2942]">24h Vào làm việc</p>
+                <p className="text-[13px] text-slate-600">Đủ bàn ghế, cáp quang, lễ tân & phòng họp</p>
+              </div>
+            </div>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-6">
-            <Tilt3DCard
-              className="md:col-span-4"
-              maxTiltDeg={6}
-              glareColor="rgba(242, 201, 165, 0.22)"
-            >
-              <div className="relative h-full overflow-hidden rounded-[28px] border border-[#F2C9A5]/15 bg-[#16100D] p-8 text-[#FAF5F0] shadow-[0_18px_40px_rgba(22,16,13,0.18)] sm:p-10">
-                <div className="flex items-center justify-between">
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#F2C9A5]/12 text-[#F2C9A5]">
-                    <Building2 className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <span className="rounded-full border border-[#F2C9A5]/25 px-3 py-1 text-[12px] text-[#F2C9A5]">
-                    Hạng A • B • C
-                  </span>
-                </div>
-                <p className="font-editorial mt-8 text-[48px] leading-none font-semibold tracking-[-0.02em] text-[#F2C9A5] sm:text-[64px]">
-                  10+
-                </p>
-                <h3 className="mt-3 text-[22px] font-semibold tracking-[-0.015em]">
-                  Cơ sở văn phòng trực tiếp tại Hà Nội
-                </h3>
-                <p className="mt-2 max-w-[460px] text-[15px] leading-relaxed text-[#B8A99D]">
-                  Phủ rộng từ trục Duy Tân (Việt Á, 3D Center, Kim Ánh), ICON4, Ladeco, Licogi 13
-                  đến MD Complex, Hồ Gươm Plaza và Minori.
-                </p>
-              </div>
-            </Tilt3DCard>
+          {/* 7 Hanoi Districts Visual Grid */}
+          <div className="mt-16 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div className="max-w-[680px]">
+              <p className="inline-flex items-center gap-2 text-[12px] font-semibold tracking-[0.2em] text-[#B4692C] uppercase">
+                <MapPinned className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Tìm văn phòng theo quận Hà Nội</span>
+              </p>
+              <h2 className="font-editorial mt-2 text-[32px] leading-[1.12] font-semibold tracking-[-0.02em] text-[#0F2942] sm:text-[44px]">
+                Phủ sóng 7 quận trọng điểm.{" "}
+                <span className="italic font-medium text-[#B4692C]">Chọn nhanh khu vực.</span>
+              </h2>
+            </div>
+            <p className="max-w-[360px] text-[14px] leading-relaxed text-slate-600">
+              Bấm vào từng quận để lọc ngay danh sách tòa nhà còn sàn trống hoặc xem bảng giá chi
+              tiết theo khu vực.
+            </p>
+          </div>
 
-            <Tilt3DCard className="md:col-span-2" maxTiltDeg={7}>
-              <div className="luxury-card-light flex h-full flex-col justify-between p-8">
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#F2C9A5]/30 text-[#8C4B27]">
-                  <ShieldCheck className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <div className="mt-8">
-                  <p className="font-editorial text-[42px] leading-none font-semibold text-[#1F1510]">
-                    0đ
-                  </p>
-                  <h3 className="mt-3 text-[20px] font-semibold text-[#1F1510]">
-                    Phí tư vấn & dẫn xem
-                  </h3>
-                  <p className="mt-2 text-[14px] leading-relaxed text-[#6E5E53]">
-                    Báo giá gốc trực tiếp từ chủ đầu tư. Hỗ trợ đàm phán miễn phí thời gian thi công
-                    và điều khoản hợp đồng.
-                  </p>
-                </div>
-              </div>
-            </Tilt3DCard>
+          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {districtCards.map((item, index) => {
+              const seoHref = getDistrictPath(item.district);
+              const isFeatured = index === 0;
+              return (
+                <Tilt3DCard
+                  key={item.district}
+                  className={isFeatured ? "sm:col-span-2" : ""}
+                  maxTiltDeg={5}
+                  glareColor="rgba(255, 255, 255, 0.2)"
+                >
+                  <div className="group relative flex h-[250px] flex-col justify-between overflow-hidden rounded-[26px] border border-slate-200/80 bg-[#0F2942] p-6 text-white shadow-[0_14px_34px_rgba(15,41,66,0.12)]">
+                    <img
+                      src={item.coverImage}
+                      alt={`Cho thuê văn phòng Quận ${item.district}, Hà Nội`}
+                      loading="lazy"
+                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#091827]/92 via-[#0F2942]/45 to-[#0F2942]/20" />
 
-            <Tilt3DCard className="md:col-span-2" maxTiltDeg={7}>
-              <div className="luxury-card-light flex h-full flex-col justify-between p-8">
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#1F1510]/6 text-[#1F1510]">
-                  <Clock className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <div className="mt-8">
-                  <p className="font-editorial text-[42px] leading-none font-semibold text-[#1F1510]">
-                    24h
-                  </p>
-                  <h3 className="mt-3 text-[20px] font-semibold text-[#1F1510]">
-                    Sẵn sàng vào làm việc
-                  </h3>
-                  <p className="mt-2 text-[14px] leading-relaxed text-[#6E5E53]">
-                    Các gói văn phòng trọn gói và coworking đã đầy đủ bàn ghế, internet cáp quang,
-                    phòng họp và lễ tân chuyên nghiệp.
-                  </p>
-                </div>
-              </div>
-            </Tilt3DCard>
+                    <div className="relative z-10 flex items-center justify-between gap-2">
+                      <span className="rounded-full bg-white/92 px-3 py-1 text-[12px] font-semibold text-[#0F2942] backdrop-blur-md">
+                        {item.count} tòa nhà • {item.totalUnits} sàn trống
+                      </span>
+                      <a
+                        href={seoHref}
+                        onClick={(e) => {
+                          if (onNavigate) {
+                            e.preventDefault();
+                            onNavigate(seoHref);
+                          }
+                        }}
+                        aria-label={`Xem trang chuyên mục Quận ${item.district}`}
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-md transition-colors hover:bg-[#F5C18A] hover:text-[#0F2942]"
+                      >
+                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                      </a>
+                    </div>
 
-            <Tilt3DCard className="md:col-span-4" maxTiltDeg={5}>
-              <div className="luxury-card-light flex h-full flex-col justify-between p-8 sm:p-10">
-                <div>
-                  <div className="inline-flex items-center gap-2 text-[13px] font-medium text-[#9E5B30]">
-                    <MapPinned className="h-4 w-4" aria-hidden="true" />
-                    <span>Phủ sóng 7 quận trọng điểm</span>
+                    <div className="relative z-10">
+                      <h3 className="text-[22px] font-bold tracking-tight text-white">
+                        Quận {item.district}
+                      </h3>
+                      <p className="mt-1 line-clamp-1 text-[13px] text-white/80">
+                        {item.subtitle}
+                      </p>
+                      <div className="mt-4 flex items-center justify-between gap-3">
+                        <span className="text-[13px] font-semibold text-[#F5C18A]">
+                          Từ ${item.minPrice}/m²/tháng
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => onSelectDistrict(item.district)}
+                          className="cursor-pointer rounded-full bg-white/16 px-3.5 py-1.5 text-[12px] font-semibold text-white backdrop-blur-md transition-colors hover:bg-white hover:text-[#0F2942]"
+                        >
+                          Lọc tòa nhà →
+                        </button>
+                      </div>
+                    </div>
                   </div>
-                  <h3 className="font-editorial mt-2 text-[24px] font-semibold tracking-[-0.015em] text-[#1F1510]">
-                    Chọn nhanh khu vực doanh nghiệp bạn muốn đặt trụ sở
-                  </h3>
-                </div>
-
-                <div className="mt-7 flex flex-wrap gap-2.5">
-                  {DISTRICTS.map((d) => (
-                    <button
-                      key={d}
-                      type="button"
-                      onClick={() => onSelectDistrict(d)}
-                      className="cursor-pointer group inline-flex items-center gap-1.5 rounded-full border border-[#1F1510]/12 bg-[#FBF7F4] px-4 py-2 text-[14px] font-medium text-[#1F1510] transition-all hover:border-[#1F1510] hover:bg-[#16100D] hover:text-[#F2C9A5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C67B48]"
-                    >
-                      <span>Quận {d}</span>
-                      <ArrowUpRight
-                        className="h-3.5 w-3.5 opacity-55 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100"
-                        aria-hidden="true"
-                      />
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </Tilt3DCard>
+                </Tilt3DCard>
+              );
+            })}
           </div>
         </ScrollReveal3D>
       </div>
