@@ -54,19 +54,28 @@ export function ArticleSeoPage({ article, onNavigate, onOpenBooking }: ArticleSe
 
       <div className="bg-[#F5F5F7] py-16 text-[#0F172A]">
         <div className="mx-auto max-w-[860px] px-5 sm:px-8">
-          <div className="space-y-8 rounded-[28px] border border-[#1F1510]/8 bg-white p-7 sm:p-11">
-            {article.sections.map((sec) => (
-              <section key={sec.heading}>
-                <h2 className="font-editorial text-[24px] font-semibold text-[#1F1510] sm:text-[28px]">
-                  {sec.heading}
-                </h2>
-                <div className="mt-3 space-y-3 text-[16px] leading-relaxed text-[#4A3C34]">
-                  {sec.paragraphs.map((p) => (
-                    <p key={p}>{p}</p>
-                  ))}
-                </div>
-              </section>
-            ))}
+          <div className="space-y-8 rounded-[28px] border border-slate-200/80 bg-white p-7 sm:p-11">
+            {"contentHtml" in article && typeof (article as { contentHtml?: string }).contentHtml === "string" && (article as { contentHtml?: string }).contentHtml ? (
+              <div
+                className="prose prose-slate max-w-none text-[16px] leading-relaxed text-slate-700 [&_h2]:mt-6 [&_h2]:text-[24px] [&_h2]:font-bold [&_h2]:text-[#0F2942] [&_h3]:mt-4 [&_h3]:text-[19px] [&_h3]:font-semibold [&_h3]:text-[#0F2942] [&_img]:my-4 [&_img]:rounded-2xl [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6 [&_a]:text-[#B4692C] [&_a]:underline"
+                dangerouslySetInnerHTML={{
+                  __html: (article as { contentHtml: string }).contentHtml,
+                }}
+              />
+            ) : (
+              article.sections.map((sec) => (
+                <section key={sec.heading}>
+                  <h2 className="font-editorial text-[24px] font-semibold text-[#0F2942] sm:text-[28px]">
+                    {sec.heading}
+                  </h2>
+                  <div className="mt-3 space-y-3 text-[16px] leading-relaxed text-slate-700">
+                    {sec.paragraphs.map((p) => (
+                      <p key={p}>{p}</p>
+                    ))}
+                  </div>
+                </section>
+              ))
+            )}
 
             <div className="rounded-2xl bg-[#16100D] p-6 text-[#FAF5F0] sm:flex sm:items-center sm:justify-between sm:p-8">
               <div>
