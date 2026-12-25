@@ -140,11 +140,10 @@ export function ElevatorHero({ onQuickSearch, onOpenBooking }: ElevatorHeroProps
   const [videoLoaded, setVideoLoaded] = useState(false);
   const [viewport, setViewport] = useState({ W: 1440, H: 900 });
   const [reducedMotion, setReducedMotion] = useState(false);
-  const [manualStopIndex, setManualStopIndex] = useState(0);
   const [district, setDistrict] = useState<District | "Tất cả">("Tất cả");
   const [type, setType] = useState<OfficeType | "Tất cả">("Tất cả");
 
-  // Detect prefers-reduced-motion
+  // Detect prefers-reduced-motion (snap cur = target directly instead of disabling video)
   useEffect(() => {
     if (typeof window === "undefined" || !window.matchMedia) return;
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -164,10 +163,8 @@ export function ElevatorHero({ onQuickSearch, onOpenBooking }: ElevatorHeroProps
     return () => window.removeEventListener("resize", syncSize);
   }, []);
 
-  // Continuous 60fps damped lerp loop (cur += (target - cur) * 0.085) + video scroll scrubbing
+  // Continuous 60fps scroll loop + video scrubbing (works even when Windows reduced-motion is on)
   useEffect(() => {
-    if (reducedMotion) return;
-
     let rafId = 0;
 
     const updateTargetFromScroll = () => {
@@ -182,7 +179,7 @@ export function ElevatorHero({ onQuickSearch, onOpenBooking }: ElevatorHeroProps
       let cur = curTRef.current;
       const diff = target - cur;
 
-      if (Math.abs(diff) < 0.0005) {
+      if (reducedMotion || Math.abs(diff) < 0.0005) {
         cur = target;
       } else {
         cur += diff * 0.11;
@@ -229,14 +226,12 @@ export function ElevatorHero({ onQuickSearch, onOpenBooking }: ElevatorHeroProps
     };
   }, [reducedMotion]);
 
-  const t = reducedMotion ? SCENE_STILLS[manualStopIndex]?.targetT ?? 0 : curT;
+  const t = curT;
   const cover = computeCoverSize(viewport.W, viewport.H);
   const layers = SCENE_KEYFRAMES.map((keys, k) =>
     evaluateSceneLayer(k, keys, t, viewport.W, viewport.H, cover)
   );
-  const videoState = reducedMotion
-    ? { opacity: 0, normalizedTime: 0, active: false }
-    : computeVideoFlightState(t);
+  const videoState = computeVideoFlightState(t);
 
   // Determine active stop index from timeline t
   const activeStopIndex =
@@ -260,10 +255,6 @@ export function ElevatorHero({ onQuickSearch, onOpenBooking }: ElevatorHeroProps
   const activeDash = t < 3.3 ? 0 : t < 4.55 ? 1 : t < 6.6 ? 2 : t < 8.1 ? 3 : 4;
 
   const handleJumpToStop = (stopIdx: number) => {
-    if (reducedMotion) {
-      setManualStopIndex(stopIdx);
-      return;
-    }
     const el = containerRef.current;
     if (!el) return;
     const docTop = window.scrollY + el.getBoundingClientRect().top;
@@ -273,7 +264,7 @@ export function ElevatorHero({ onQuickSearch, onOpenBooking }: ElevatorHeroProps
       window.innerHeight,
       SCENE_STILLS[stopIdx]?.targetT ?? 0
     );
-    window.scrollTo({ top: targetY, behavior: "smooth" });
+    window.scrollTo({ top: targetY, behavior: reducedMotion ? "auto" : "smooth" });
   };
 
   const handleSkipBelow = () => {
@@ -289,78 +280,69 @@ export function ElevatorHero({ onQuickSearch, onOpenBooking }: ElevatorHeroProps
     <section
       ref={containerRef}
       aria-label="Hành trình đi thang máy tham quan văn phòng V-Office Hà Nội"
-      className={`relative bg-[#0B1F33] text-white ${
-        reducedMotion ? "min-h-[780px]" : "h-[560vh]"
-      }`}
+      className="relative h-[560vh] bg-[#0B1F33] text-white"
     >
       {/* Sticky full-viewport stage */}
-      <div
-        className={`${
-          reducedMotion ? "relative min-h-[780px]" : "sticky top-0 h-screen"
-        } w-full overflow-hidden bg-[#0F2942]`}
-      >
-        {/* 1. Seven Keyframe Still Layers (always underneath; crisp hero at t=0, night tower at t=10, instant fallback while video loads) */}
+      <div className="sticky top-0 h-screen w-full overflow-hidden bg-[#0F2942]">
+        {/* 1. Fallback Still Layers (hidden automatically once real video is loaded) */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
-          {SCENE_STILLS.map((still, k) => {
-            const layer = layers[k];
-            return (
-              <div
-                key={still.k}
-                aria-hidden="true"
-                className="absolute inset-0 will-change-transform"
-                style={{
-                  opacity: layer.opacity,
-                  visibility: layer.visible ? "visible" : "hidden",
-                  transform: `translate3d(${layer.panX * viewport.W}px, ${
-                    layer.panY * viewport.H
-                  }px, 0) scale(${layer.scale})`,
-                  transformOrigin: "50% 50%",
-                }}
-              >
-                <img
-                  src={still.imageUrl}
-                  alt={still.imageAlt}
-                  className="absolute top-1/2 left-1/2 block max-w-none -translate-x-1/2 -translate-y-1/2"
-                  style={{ width: `${cover.iw}px`, height: `${cover.ih}px` }}
-                  loading={k <= 1 || k === 6 ? "eager" : "lazy"}
-                />
-              </div>
-            );
-          })}
+          {!videoLoaded &&
+            SCENE_STILLS.map((still, k) => {
+              const layer = layers[k];
+              return (
+                <div
+                  key={still.k}
+                  aria-hidden="true"
+                  className="absolute inset-0 will-change-transform"
+                  style={{
+                    opacity: layer.opacity,
+                    visibility: layer.visible ? "visible" : "hidden",
+                    transform: `translate3d(${layer.panX * viewport.W}px, ${
+                      layer.panY * viewport.H
+                    }px, 0) scale(${layer.scale})`,
+                    transformOrigin: "50% 50%",
+                  }}
+                >
+                  <img
+                    src={still.imageUrl}
+                    alt={still.imageAlt}
+                    className="absolute top-1/2 left-1/2 block max-w-none -translate-x-1/2 -translate-y-1/2"
+                    style={{ width: `${cover.iw}px`, height: `${cover.ih}px` }}
+                    loading={k <= 1 || k === 6 ? "eager" : "lazy"}
+                  />
+                </div>
+              );
+            })}
 
-          {/* 2. Scroll-Scrubbed Real Video Layer (/videos/elevator-ride.mp4) — active immediately from top */}
-          {!reducedMotion && (
-            <video
-              ref={videoRef}
-              src="/videos/elevator-ride.mp4"
-              poster="/images/elevator/scene-0-tower-day.jpg"
-              muted
-              playsInline
-              preload="auto"
-              onLoadedMetadata={(e) => {
-                videoReadyRef.current = true;
-                setVideoLoaded(true);
-                const v = e.currentTarget;
-                if (v.currentTime === 0) {
-                  try {
-                    v.currentTime = 0.001;
-                  } catch {
-                    // ignore
-                  }
+          {/* 2. Scroll-Scrubbed Real Video Layer (/videos/elevator-ride.mp4) — ALWAYS mounted */}
+          <video
+            ref={videoRef}
+            src="/videos/elevator-ride.mp4"
+            muted
+            playsInline
+            preload="auto"
+            onLoadedMetadata={(e) => {
+              videoReadyRef.current = true;
+              setVideoLoaded(true);
+              const v = e.currentTarget;
+              if (v.currentTime === 0) {
+                try {
+                  v.currentTime = 0.001;
+                } catch {
+                  // ignore
                 }
-              }}
-              onCanPlay={() => {
-                videoReadyRef.current = true;
-                setVideoLoaded(true);
-              }}
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 h-full w-full object-cover"
-              style={{
-                opacity: videoLoaded ? videoState.opacity : 0,
-                visibility: videoLoaded && videoState.active ? "visible" : "hidden",
-              }}
-            />
-          )}
+              }
+            }}
+            onCanPlay={() => {
+              videoReadyRef.current = true;
+              setVideoLoaded(true);
+            }}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+            style={{
+              opacity: videoLoaded ? videoState.opacity : 0,
+            }}
+          />
 
           {/* 3. Night Tower Warm Vertical Light Trace (#trace at t in [9.5 .. 10]) */}
           {nightLayer.visible && traceOpacity > 0.01 && (
@@ -699,7 +681,7 @@ export function ElevatorHero({ onQuickSearch, onOpenBooking }: ElevatorHeroProps
                 </button>
               </form>
             ) : (
-              <div className="flex flex-wrap items-end justify-between gap-4">
+              <div className="flex flex-wrap items-end justify-between gap-4 lg:pr-[175px]">
                 {/* Bottom-Left Real V-Office Counter Slot */}
                 <div>
                   <p className="text-[11px] font-semibold tracking-[0.2em] text-[#F5C18A] uppercase">
