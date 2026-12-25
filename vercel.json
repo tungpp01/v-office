@@ -1,6 +1,22 @@
 {
   "rewrites": [
     {
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap"
+    },
+    {
+      "source": "/cam-nang/:slug*",
+      "destination": "/api/render?path=/cam-nang/:slug*"
+    },
+    {
+      "source": "/toa-nha/:id*",
+      "destination": "/api/render?path=/toa-nha/:id*"
+    },
+    {
+      "source": "/cho-thue-van-phong-:slug",
+      "destination": "/api/render?path=/cho-thue-van-phong-:slug"
+    },
+    {
       "source": "/((?!api/|assets/|robots\\.txt|sitemap\\.xml).*)",
       "destination": "/index.html"
     }
@@ -16,11 +32,20 @@
       ]
     },
     {
-      "source": "/(robots\\.txt|sitemap\\.xml)",
+      "source": "/robots.txt",
       "headers": [
         {
           "key": "Cache-Control",
           "value": "public, max-age=3600"
+        }
+      ]
+    },
+    {
+      "source": "/admin(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
         }
       ]
     }

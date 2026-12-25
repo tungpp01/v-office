@@ -78,7 +78,21 @@ export async function POST(request: Request): Promise<Response> {
 
   const resendApiKey = getEnv("RESEND_API_KEY");
   const fromEmail = getEnv("LEAD_FROM_EMAIL") || "V-Office <onboarding@resend.dev>";
-  const notifyEmails = parseNotifyEmails(getEnv("LEAD_NOTIFY_EMAILS"));
+  const envNotifyEmails = parseNotifyEmails(getEnv("LEAD_NOTIFY_EMAILS"));
+  let notifyEmails = envNotifyEmails;
+  try {
+    const dbRecipients = await supabaseFetch<{ email: string }[]>(
+      supabaseUrl,
+      serviceRoleKey,
+      "/rest/v1/notification_recipients?is_enabled=eq.true&select=email"
+    );
+    const activeDbEmails = dbRecipients.map((r) => r.email).filter((e) => e.includes("@"));
+    if (activeDbEmails.length > 0) {
+      notifyEmails = activeDbEmails;
+    }
+  } catch {
+    // Fallback to env LEAD_NOTIFY_EMAILS if DB lookup fails
+  }
   const rateLimitSalt = getEnv("RATE_LIMIT_SALT") || "v-office-default-salt";
 
   const result = await handleCreateLead(
