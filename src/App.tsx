@@ -6,7 +6,7 @@ import { applySeoToDocument, buildSeoPayload } from "./lib/seo";
 import { captureAttribution, initGoogleTags } from "./lib/tracking";
 import type { District, OfficeListing, OfficeType } from "./types/office";
 import { Navbar } from "./components/Navbar";
-import { Hero } from "./components/Hero";
+import { ElevatorHero } from "./components/ElevatorHero";
 import { ServicePackages } from "./components/ServicePackages";
 import { BentoShowcase } from "./components/BentoShowcase";
 import { OfficeExplorer } from "./components/OfficeExplorer";
@@ -162,7 +162,7 @@ export function App() {
 
         {route.kind === "home" && (
           <>
-            <Hero
+            <ElevatorHero
               onQuickSearch={handleQuickSearch}
               onOpenBooking={() => handleOpenBookingForOffice(undefined)}
             />
