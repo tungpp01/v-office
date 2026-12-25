@@ -42,13 +42,10 @@ describe("elevatorScroll — 10-second Alpine Ride engine", () => {
     }
   });
 
-  it("computes smooth video flight fade-in [1.2..1.45] and fade-out [9.0..9.3]", () => {
-    expect(computeVideoFlightState(0.5).opacity).toBe(0);
-    expect(computeVideoFlightState(1.325).opacity).toBeCloseTo(0.5, 2);
-    expect(computeVideoFlightState(5.1).opacity).toBe(1);
-    expect(computeVideoFlightState(5.1).normalizedTime).toBeCloseTo(0.5, 2);
-    expect(computeVideoFlightState(9.15).opacity).toBeCloseTo(0.5, 2);
-    expect(computeVideoFlightState(9.6).opacity).toBe(0);
+  it("maps full timeline t in [0..10] continuously to video playback 0..1", () => {
+    expect(computeVideoFlightState(0)).toEqual({ opacity: 1, normalizedTime: 0, active: true });
+    expect(computeVideoFlightState(5)).toEqual({ opacity: 1, normalizedTime: 0.5, active: true });
+    expect(computeVideoFlightState(10)).toEqual({ opacity: 1, normalizedTime: 1, active: true });
   });
 
   it("maps normalized (u, v) scene points to screen coordinates and computes stop scroll Y", () => {

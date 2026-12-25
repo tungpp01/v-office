@@ -183,28 +183,19 @@ export function evaluateSceneLayer(
 }
 
 /**
- * Computes video flight opacity and normalized playback progress across t in [1.2 .. 9.3].
+ * Computes video flight opacity and normalized playback progress across the full timeline t in [0 .. 10].
+ * Video is visible right at the top (t = 0) and scrubs continuously 0% -> 100% as the user scrolls.
  */
 export function computeVideoFlightState(t: number): {
   opacity: number;
   normalizedTime: number;
   active: boolean;
 } {
-  if (t < 1.15 || t > 9.35) {
-    return { opacity: 0, normalizedTime: t < 1.15 ? 0 : 1, active: false };
-  }
-  // Smooth fade in [1.2 .. 1.45], hold 1 until 9.0, smooth fade out [9.0 .. 9.3]
-  let opacity = 1;
-  if (t < 1.45) {
-    opacity = clamp01((t - 1.2) / 0.25);
-  } else if (t > 9.0) {
-    opacity = clamp01(1 - (t - 9.0) / 0.3);
-  }
-  const normalizedTime = clamp01((t - 1.2) / (9.0 - 1.2));
+  const normalizedTime = clamp01(t / T_END);
   return {
-    opacity: Number(opacity.toFixed(4)),
+    opacity: 1,
     normalizedTime: Number(normalizedTime.toFixed(5)),
-    active: opacity > 0.01,
+    active: true,
   };
 }
 

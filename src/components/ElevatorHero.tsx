@@ -185,7 +185,7 @@ export function ElevatorHero({ onQuickSearch, onOpenBooking }: ElevatorHeroProps
       if (Math.abs(diff) < 0.0005) {
         cur = target;
       } else {
-        cur += diff * 0.085;
+        cur += diff * 0.11;
       }
 
       if (Math.abs(cur - curTRef.current) > 0.0002 || cur === target) {
@@ -195,19 +195,17 @@ export function ElevatorHero({ onQuickSearch, onOpenBooking }: ElevatorHeroProps
           setCurT(cur);
         }
 
-        // Scrub real uploaded video smoothly across t in [1.2 .. 9.0]
+        // Scrub real uploaded video smoothly across the entire timeline t in [0 .. 10]
         const video = videoRef.current;
         if (video && videoReadyRef.current && Number.isFinite(video.duration) && video.duration > 0) {
           const vState = computeVideoFlightState(cur);
-          if (vState.active) {
-            const desiredTime = clamp01(vState.normalizedTime) * Math.max(0.1, video.duration - 0.04);
-            if (Math.abs(desiredTime - lastVideoSeekRef.current) > 0.025 && !video.seeking) {
-              lastVideoSeekRef.current = desiredTime;
-              try {
-                video.currentTime = desiredTime;
-              } catch {
-                // ignore seek errors while buffering
-              }
+          const desiredTime = clamp01(vState.normalizedTime) * Math.max(0.1, video.duration - 0.04);
+          if (Math.abs(desiredTime - lastVideoSeekRef.current) > 0.016 && !video.seeking) {
+            lastVideoSeekRef.current = desiredTime;
+            try {
+              video.currentTime = desiredTime;
+            } catch {
+              // ignore seek errors while buffering
             }
           }
         }
@@ -245,10 +243,10 @@ export function ElevatorHero({ onQuickSearch, onOpenBooking }: ElevatorHeroProps
     t < 1.7 ? 0 : t < 3.4 ? 1 : t < 4.55 ? 2 : t < 6.7 ? 3 : t < 8.2 ? 4 : t < 9.25 ? 5 : 6;
   const activeStop = SCENE_STILLS[activeStopIndex] ?? SCENE_STILLS[0];
 
-  // Hero opening exit (blur + rise out as elevator departs at t in [1.2 .. 1.65])
-  const hk = clamp01((t - 1.2) / 0.45);
-  // Finale entrance at t >= 9.25
-  const isFinale = t >= 9.25;
+  // Hero opening exit (blur + rise out smoothly as user begins scrolling at t in [0.6 .. 1.5])
+  const hk = clamp01((t - 0.6) / 0.9);
+  // Finale entrance at t >= 8.8
+  const isFinale = t >= 8.8;
   // Night tower vertical warm light trace (t in [9.5 .. 10])
   const traceProgress = easeInOutQuad(clamp01((t - 9.5) / 0.5));
   const traceOpacity = Math.min(1, clamp01((t - 9.5) / 0.5) * 3);
@@ -292,7 +290,7 @@ export function ElevatorHero({ onQuickSearch, onOpenBooking }: ElevatorHeroProps
       ref={containerRef}
       aria-label="Hành trình đi thang máy tham quan văn phòng V-Office Hà Nội"
       className={`relative bg-[#0B1F33] text-white ${
-        reducedMotion ? "min-h-[780px]" : "h-[1040vh]"
+        reducedMotion ? "min-h-[780px]" : "h-[560vh]"
       }`}
     >
       {/* Sticky full-viewport stage */}
@@ -330,17 +328,26 @@ export function ElevatorHero({ onQuickSearch, onOpenBooking }: ElevatorHeroProps
             );
           })}
 
-          {/* 2. Scroll-Scrubbed Real Video Layer (/videos/elevator-ride.mp4) */}
+          {/* 2. Scroll-Scrubbed Real Video Layer (/videos/elevator-ride.mp4) — active immediately from top */}
           {!reducedMotion && (
             <video
               ref={videoRef}
               src="/videos/elevator-ride.mp4"
+              poster="/images/elevator/scene-0-tower-day.jpg"
               muted
               playsInline
               preload="auto"
-              onLoadedMetadata={() => {
+              onLoadedMetadata={(e) => {
                 videoReadyRef.current = true;
                 setVideoLoaded(true);
+                const v = e.currentTarget;
+                if (v.currentTime === 0) {
+                  try {
+                    v.currentTime = 0.001;
+                  } catch {
+                    // ignore
+                  }
+                }
               }}
               onCanPlay={() => {
                 videoReadyRef.current = true;
