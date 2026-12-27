@@ -7,7 +7,7 @@ import {
   type LeadRequestBody,
   type RateLimitResult,
   type StoredLeadRecord,
-} from "../src/lib/leadServer";
+} from "../src/lib/leadServer.js";
 
 function getEnv(name: string): string {
   return (process.env[name] ?? "").trim();

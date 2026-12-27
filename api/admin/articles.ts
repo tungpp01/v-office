@@ -3,8 +3,8 @@ import {
   sanitizeArticleHtml,
   slugifyVi,
   type ArticleStatus,
-} from "../../src/lib/adminServer";
-import { getPreviewSecret, requireAdmin, sbFetch } from "../_lib/supabaseAdmin";
+} from "../../src/lib/adminServer.js";
+import { getPreviewSecret, requireAdmin, sbFetch } from "../_lib/supabaseAdmin.js";
 
 const VALID_STATUSES = new Set<ArticleStatus>([
   "draft",

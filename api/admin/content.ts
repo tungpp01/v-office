@@ -1,5 +1,5 @@
-import { slugifyVi } from "../../src/lib/adminServer";
-import { requireAdmin, sbFetch } from "../_lib/supabaseAdmin";
+import { slugifyVi } from "../../src/lib/adminServer.js";
+import { requireAdmin, sbFetch } from "../_lib/supabaseAdmin.js";
 
 type ResourceName = "categories" | "offices" | "districts" | "faqs" | "testimonials" | "settings";
 

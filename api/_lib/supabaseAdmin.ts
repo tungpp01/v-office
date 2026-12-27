@@ -1,4 +1,4 @@
-import { ADMIN_COOKIE_NAME, extractAdminBearerOrCookie } from "../../src/lib/adminServer";
+import { ADMIN_COOKIE_NAME, extractAdminBearerOrCookie } from "../../src/lib/adminServer.js";
 
 export interface AdminSessionUser {
   userId: string;

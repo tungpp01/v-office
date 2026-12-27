@@ -1,4 +1,4 @@
-import { FIELD_LIMITS, validateBooking } from "./officeUtils";
+import { FIELD_LIMITS, validateBooking } from "./officeUtils.js";
 
 export interface LeadRequestBody {
   fullName?: unknown;

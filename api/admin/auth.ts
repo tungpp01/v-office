@@ -4,7 +4,7 @@ import {
   getSupabaseAdminConfig,
   requireAdmin,
   sbFetch,
-} from "../_lib/supabaseAdmin";
+} from "../_lib/supabaseAdmin.js";
 
 export async function GET(request: Request): Promise<Response> {
   const auth = await requireAdmin(request);

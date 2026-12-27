@@ -1,6 +1,6 @@
-import { isArticlePubliclyVisible } from "../src/lib/adminServer";
-import { getAllSeoPaths, SITE_URL } from "../src/lib/seoRoutes";
-import { getSupabaseAdminConfig, sbFetch } from "./_lib/supabaseAdmin";
+import { isArticlePubliclyVisible } from "../src/lib/adminServer.js";
+import { getAllSeoPaths, SITE_URL } from "../src/lib/seoRoutes.js";
+import { getSupabaseAdminConfig, sbFetch } from "./_lib/supabaseAdmin.js";
 
 export async function GET(): Promise<Response> {
   const today = new Date().toISOString().slice(0, 10);

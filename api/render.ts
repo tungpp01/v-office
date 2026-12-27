@@ -1,10 +1,10 @@
 import fs from "node:fs";
 import path from "node:path";
-import { isArticlePubliclyVisible, verifyPreviewToken } from "../src/lib/adminServer";
-import { escapeHtml } from "../src/lib/leadServer";
-import { buildSeoPayload } from "../src/lib/seo";
-import { parseRoute, SITE_URL } from "../src/lib/seoRoutes";
-import { getPreviewSecret, getSupabaseAdminConfig, sbFetch } from "./_lib/supabaseAdmin";
+import { isArticlePubliclyVisible, verifyPreviewToken } from "../src/lib/adminServer.js";
+import { escapeHtml } from "../src/lib/leadServer.js";
+import { buildSeoPayload } from "../src/lib/seo.js";
+import { parseRoute, SITE_URL } from "../src/lib/seoRoutes.js";
+import { getPreviewSecret, getSupabaseAdminConfig, sbFetch } from "./_lib/supabaseAdmin.js";
 
 function readBaseIndexHtml(): string {
   const candidates = [

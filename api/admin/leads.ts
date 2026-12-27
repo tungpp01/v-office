@@ -1,4 +1,4 @@
-import { requireAdmin, sbFetch } from "../_lib/supabaseAdmin";
+import { requireAdmin, sbFetch } from "../_lib/supabaseAdmin.js";
 
 const VALID_STATUSES = new Set(["new", "contacted", "scheduled", "closed", "spam"]);
 

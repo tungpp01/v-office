@@ -1,5 +1,5 @@
-import { computeDashboardStats, type LeadSummaryRow } from "../../src/lib/adminServer";
-import { requireAdmin, sbFetch } from "../_lib/supabaseAdmin";
+import { computeDashboardStats, type LeadSummaryRow } from "../../src/lib/adminServer.js";
+import { requireAdmin, sbFetch } from "../_lib/supabaseAdmin.js";
 
 export async function GET(request: Request): Promise<Response> {
   const auth = await requireAdmin(request);

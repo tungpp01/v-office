@@ -1,5 +1,5 @@
-import { HANOI_OFFICES } from "../data/offices";
-import { SEO_FAQS } from "../data/articles";
+import { HANOI_OFFICES } from "../data/offices.js";
+import { SEO_FAQS } from "../data/articles.js";
 import {
   getArticlePath,
   getBuildingPath,
@@ -7,7 +7,7 @@ import {
   PRIVACY_PATH,
   SITE_URL,
   type AppRoute,
-} from "./seoRoutes";
+} from "./seoRoutes.js";
 
 export interface SeoHeadPayload {
   title: string;

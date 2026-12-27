@@ -1,5 +1,5 @@
-import { isArticlePubliclyVisible, verifyPreviewToken } from "../src/lib/adminServer";
-import { getPreviewSecret, getSupabaseAdminConfig, sbFetch } from "./_lib/supabaseAdmin";
+import { isArticlePubliclyVisible, verifyPreviewToken } from "../src/lib/adminServer.js";
+import { getPreviewSecret, getSupabaseAdminConfig, sbFetch } from "./_lib/supabaseAdmin.js";
 
 export async function GET(request: Request): Promise<Response> {
   const cfg = getSupabaseAdminConfig();

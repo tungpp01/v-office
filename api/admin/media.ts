@@ -1,5 +1,5 @@
-import { slugifyVi, validateMediaUpload } from "../../src/lib/adminServer";
-import { getSupabaseAdminConfig, requireAdmin, sbFetch } from "../_lib/supabaseAdmin";
+import { slugifyVi, validateMediaUpload } from "../../src/lib/adminServer.js";
+import { getSupabaseAdminConfig, requireAdmin, sbFetch } from "../_lib/supabaseAdmin.js";
 
 const EXT_BY_MIME: Record<string, string> = {
   "image/jpeg": "jpg",

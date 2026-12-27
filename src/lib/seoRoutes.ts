@@ -1,6 +1,6 @@
-import { HANOI_OFFICES } from "../data/offices";
-import { SEO_ARTICLES, type SeoArticle } from "../data/articles";
-import { DISTRICTS, type District, type OfficeListing } from "../types/office";
+import { HANOI_OFFICES } from "../data/offices.js";
+import { SEO_ARTICLES, type SeoArticle } from "../data/articles.js";
+import { DISTRICTS, type District, type OfficeListing } from "../types/office.js";
 
 export const SITE_URL = "https://v-office-eight.vercel.app";
 

@@ -2,8 +2,8 @@ import {
   DEFAULT_EMAIL_TIMEOUT_MS,
   escapeHtml,
   sendResendEmailWithTimeout,
-} from "../../src/lib/leadServer";
-import { getEnv, requireAdmin, sbFetch } from "../_lib/supabaseAdmin";
+} from "../../src/lib/leadServer.js";
+import { getEnv, requireAdmin, sbFetch } from "../_lib/supabaseAdmin.js";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
