@@ -1,5 +1,4 @@
 import crypto from "node:crypto";
-import sanitizeHtml from "sanitize-html";
 
 export const ADMIN_COOKIE_NAME = "voffice_admin_token";
 
@@ -27,59 +26,114 @@ export function slugifyVi(input: string): string {
     .slice(0, 110);
 }
 
+const ALLOWED_HTML_TAGS = new Set([
+  "h2",
+  "h3",
+  "h4",
+  "p",
+  "br",
+  "strong",
+  "b",
+  "em",
+  "i",
+  "u",
+  "s",
+  "ul",
+  "ol",
+  "li",
+  "blockquote",
+  "a",
+  "img",
+  "figure",
+  "figcaption",
+  "hr",
+]);
+
+const VOID_HTML_TAGS = new Set(["br", "hr", "img"]);
+
+function escapeAttr(val: string): string {
+  return val
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+function isSafeUrl(url: string, allowRelativeAndContact: boolean): boolean {
+  const normalized = url.replace(/[\u0000-\u0020]+/g, "").toLowerCase();
+  if (normalized.startsWith("https://") || normalized.startsWith("http://")) return true;
+  if (allowRelativeAndContact) {
+    if (
+      normalized.startsWith("mailto:") ||
+      normalized.startsWith("tel:") ||
+      normalized.startsWith("/") ||
+      normalized.startsWith("#")
+    ) {
+      return true;
+    }
+  } else if (normalized.startsWith("/")) {
+    return true;
+  }
+  return false;
+}
+
 export function sanitizeArticleHtml(dirtyHtml: string): string {
-  return sanitizeHtml(dirtyHtml || "", {
-    allowedTags: [
-      "h2",
-      "h3",
-      "h4",
-      "p",
-      "br",
-      "strong",
-      "b",
-      "em",
-      "i",
-      "u",
-      "s",
-      "ul",
-      "ol",
-      "li",
-      "blockquote",
-      "a",
-      "img",
-      "figure",
-      "figcaption",
-      "hr",
-    ],
-    allowedAttributes: {
-      a: ["href", "target", "rel", "title"],
-      img: ["src", "alt", "title", "width", "height", "loading"],
-    },
-    allowedSchemes: ["https", "http", "mailto", "tel"],
-    allowedSchemesByTag: {
-      img: ["https", "http"],
-    },
-    transformTags: {
-      a: (_tagName, attribs) => {
-        const href = attribs.href || "";
-        const isExternal = href.startsWith("http://") || href.startsWith("https://");
-        return {
-          tagName: "a",
-          attribs: {
-            ...attribs,
-            ...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {}),
-          },
-        };
-      },
-      img: (_tagName, attribs) => ({
-        tagName: "img",
-        attribs: {
-          ...attribs,
-          loading: "lazy",
-        },
-      }),
-    },
-  }).trim();
+  if (!dirtyHtml) return "";
+
+  // 1. Remove dangerous block elements and HTML comments completely
+  let html = dirtyHtml
+    .replace(/<!--[\s\S]*?-->/g, "")
+    .replace(/<(script|style|iframe|object|embed|svg|math|form|textarea|noscript)\b[^>]*>[\s\S]*?<\/\1>/gi, "")
+    .replace(/<(script|style|iframe|object|embed|svg|math|form|input|button)\b[^>]*\/?>/gi, "");
+
+  // 2. Filter every remaining HTML tag against strict allowlist
+  html = html.replace(/<(\/?)([a-zA-Z][a-zA-Z0-9]*)\b([^>]*)>/g, (_match, slash, rawTag, rawAttrs) => {
+    const tag = String(rawTag).toLowerCase();
+    if (!ALLOWED_HTML_TAGS.has(tag)) return "";
+    if (slash) {
+      return VOID_HTML_TAGS.has(tag) ? "" : `</${tag}>`;
+    }
+
+    const attrs: Record<string, string> = {};
+    const attrRegex = /([a-zA-Z][a-zA-Z0-9:-]*)\s*(?:=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g;
+    let m: RegExpExecArray | null;
+    while ((m = attrRegex.exec(String(rawAttrs || ""))) !== null) {
+      const name = m[1].toLowerCase();
+      const val = (m[2] ?? m[3] ?? m[4] ?? "").trim();
+      if (name.startsWith("on") || name === "style") continue;
+
+      if (tag === "a") {
+        if (name === "href" && isSafeUrl(val, true)) attrs.href = val;
+        if (name === "title" && val) attrs.title = val.slice(0, 200);
+      } else if (tag === "img") {
+        if (name === "src" && isSafeUrl(val, false)) attrs.src = val;
+        if (name === "alt") attrs.alt = val.slice(0, 200);
+        if (name === "title" && val) attrs.title = val.slice(0, 200);
+        if ((name === "width" || name === "height") && /^\d{1,4}$/.test(val)) attrs[name] = val;
+      }
+    }
+
+    if (tag === "a" && attrs.href) {
+      const isExternal = attrs.href.startsWith("http://") || attrs.href.startsWith("https://");
+      if (isExternal) {
+        attrs.target = "_blank";
+        attrs.rel = "noopener noreferrer";
+      }
+    }
+
+    if (tag === "img") {
+      if (!attrs.src) return "";
+      attrs.loading = "lazy";
+    }
+
+    const attrStr = Object.entries(attrs)
+      .map(([k, v]) => ` ${k}="${escapeAttr(v)}"`)
+      .join("");
+
+    return VOID_HTML_TAGS.has(tag) ? `<${tag}${attrStr} />` : `<${tag}${attrStr}>`;
+  });
+
+  return html.trim();
 }
 
 export function validateMediaUpload(params: {
